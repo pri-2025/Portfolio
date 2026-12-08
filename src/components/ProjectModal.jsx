@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Github, ExternalLink, Layers } from "lucide-react";
+import { X, Github, ExternalLink, Terminal } from "lucide-react";
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -27,31 +27,32 @@ export default function ProjectModal({ project, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#1C1917]/40 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs"
           />
 
           {/* Modal Panel */}
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            initial={{ opacity: 0, y: 14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-xl rounded-2xl bg-[#FAF8F5] border border-[#E7E2DA] p-6 sm:p-8 shadow-xl max-h-[88vh] overflow-y-auto"
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-xl rounded-lg bg-[#13131A] border border-[#262635] shadow-2xl max-h-[88vh] overflow-y-auto"
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E7E2DA]">
+            {/* Top Bar */}
+            <div className="flex items-start justify-between gap-4 px-6 py-5 bg-[#0F0F15] border-b border-[#262635]">
               <div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#6D28D9] bg-[#EDE9FE] px-2.5 py-0.5 rounded-full mb-2">
-                  <Layers className="w-3 h-3" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#C4B5FD] bg-[#7C3AED]/15 border border-[#7C3AED]/30 px-2.5 py-0.5 rounded mb-2">
+                  <Terminal className="w-3 h-3" aria-hidden="true" />
                   {project.category}
                 </span>
                 <h3
                   id="project-modal-title"
-                  className="font-serif text-2xl sm:text-3xl font-medium text-[#1C1917]"
+                  className="text-xl sm:text-2xl font-bold text-[#F4F4F5]"
                 >
                   {project.title}
                 </h3>
                 {project.subtitle && (
-                  <p className="text-sm text-[#57534E] mt-1">{project.subtitle}</p>
+                  <p className="text-sm text-[#A1A1AA] mt-0.5">{project.subtitle}</p>
                 )}
               </div>
 
@@ -59,30 +60,30 @@ export default function ProjectModal({ project, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="p-2 rounded-lg text-[#57534E] hover:bg-[#F3EFEA] hover:text-[#1C1917] transition-colors cursor-pointer"
+                className="p-1.5 rounded-md text-[#A1A1AA] hover:bg-[#1A1A24] hover:text-[#F4F4F5] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="py-5 space-y-5">
-              <p className="text-base text-[#1C1917] leading-relaxed">
+            <div className="p-6 space-y-5">
+              <p className="text-sm sm:text-base text-[#E4E4E7] leading-relaxed">
                 {project.shortDescription}
               </p>
 
               {project.details && project.details.length > 0 && (
                 <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#78716C] mb-2.5">
-                    Key Notes
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#71717A] mb-2.5">
+                    Implementation Notes
                   </h4>
                   <ul className="space-y-2">
                     {project.details.map((detail, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-2.5 text-sm text-[#57534E] leading-relaxed"
+                        className="flex items-start gap-2.5 text-sm text-[#A1A1AA] leading-relaxed"
                       >
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#6D28D9] mt-2 shrink-0"
+                          className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-2 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{detail}</span>
@@ -93,14 +94,14 @@ export default function ProjectModal({ project, onClose }) {
               )}
 
               <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-[#78716C] mb-2.5">
-                  Technologies
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#71717A] mb-2.5">
+                  Tech Stack
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs px-2.5 py-1 rounded-md bg-white border border-[#E7E2DA] text-[#1C1917]"
+                      className="font-mono text-xs px-2.5 py-1 rounded bg-[#0B0B0F] border border-[#262635] text-[#C4B5FD]"
                     >
                       {tech}
                     </span>
@@ -109,49 +110,39 @@ export default function ProjectModal({ project, onClose }) {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E7E2DA] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-3">
-                {project.githubUrl ? (
+            <div className="px-6 py-4 bg-[#0F0F15] border-t border-[#262635] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1917] text-white text-xs sm:text-sm font-medium hover:bg-[#6D28D9] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#1A1A24] border border-[#262635] text-[#F4F4F5] text-xs sm:text-sm font-medium hover:border-[#7C3AED] transition-colors"
                   >
                     <Github className="w-4 h-4" aria-hidden="true" />
-                    <span>GitHub Repo</span>
+                    <span>Source</span>
                   </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3EFEA] text-[#78716C] text-xs sm:text-sm font-medium">
-                    <Github className="w-4 h-4" aria-hidden="true" />
-                    <span>Repo link pending</span>
-                  </span>
                 )}
 
-                {project.liveUrl ? (
+                {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6D28D9] text-white text-xs sm:text-sm font-medium hover:bg-[#5B21B6] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#7C3AED] text-white text-xs sm:text-sm font-medium hover:bg-[#8B5CF6] transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
                     <span>Live Demo</span>
                   </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3EFEA] text-[#78716C] text-xs sm:text-sm font-medium">
-                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    <span>Demo link pending</span>
-                  </span>
                 )}
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="text-sm font-medium text-[#57534E] hover:text-[#1C1917] cursor-pointer"
+                className="font-mono text-xs text-[#A1A1AA] hover:text-[#F4F4F5] cursor-pointer"
               >
-                Close
+                ESC to close
               </button>
             </div>
           </motion.div>

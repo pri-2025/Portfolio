@@ -3,23 +3,23 @@ import { motion } from "framer-motion";
 export default function SectionHeader({ index, eyebrow, title, subtitle }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-12 md:mb-16"
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="mb-10 md:mb-14"
     >
       <div className="flex items-center gap-3 mb-3">
-        <span className="font-mono text-xs tracking-widest uppercase text-[#6D28D9] bg-[#EDE9FE] border border-[#DDD6FE] px-2.5 py-1 rounded-full">
-          {index} · {eyebrow}
+        <span className="font-mono text-xs tracking-wider uppercase text-[#C4B5FD]">
+          <span className="text-[#7C3AED]">{index}</span> // {eyebrow}
         </span>
-        <div className="h-px flex-1 bg-[#E7E2DA] max-w-[120px]" aria-hidden="true" />
+        <div className="h-px flex-1 bg-[#262635] max-w-[140px]" aria-hidden="true" />
       </div>
-      <h2 className="font-serif text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.15] tracking-tight text-[#1C1917] font-medium">
+      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F4F4F5] leading-[1.15]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-base sm:text-lg text-[#57534E] max-w-2xl leading-relaxed">
+        <p className="mt-3 text-base text-[#A1A1AA] max-w-2xl leading-relaxed">
           {subtitle}
         </p>
       )}

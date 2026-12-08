@@ -17,19 +17,19 @@ export default function Projects() {
   return (
     <section
       id="all-projects"
-      className="py-20 sm:py-28 bg-[#F3EFEA]/45 border-b border-[#E7E2DA]"
+      className="py-20 sm:py-24 bg-[#0E0E13] border-b border-[#262635]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
           index="04"
-          eyebrow="Project Archive"
+          eyebrow="Repositories"
           title="All projects & experiments."
-          subtitle="A filterable index of additional builds, prototypes, and coursework. Easily configurable from src/data/projects.js."
+          subtitle="Filterable archive of web platforms, ML experiments, hackathon builds, and core Java software."
         />
 
         {/* Category Filter Tabs */}
         <div
-          className="flex flex-wrap items-center gap-2 mb-10"
+          className="flex flex-wrap items-center gap-2 mb-9"
           role="tablist"
           aria-label="Filter projects by category"
         >
@@ -42,10 +42,10 @@ export default function Projects() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#6D28D9] text-white shadow-xs"
-                    : "bg-white border border-[#E7E2DA] text-[#57534E] hover:border-[#DDD6FE] hover:text-[#1C1917]"
+                    ? "bg-[#7C3AED] text-white"
+                    : "bg-[#13131A] border border-[#262635] text-[#A1A1AA] hover:border-[#7C3AED]/50 hover:text-[#F4F4F5]"
                 }`}
               >
                 {category}
@@ -56,46 +56,39 @@ export default function Projects() {
 
         {/* Responsive Grid */}
         {filteredProjects.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-dashed border-[#D6CFC7] p-10 text-center">
-            <p className="font-serif text-xl text-[#1C1917] mb-1">
-              No projects in “{activeCategory}” yet
+          <div className="rounded-lg bg-[#13131A] border border-dashed border-[#262635] p-10 text-center">
+            <p className="text-lg font-semibold text-[#F4F4F5] mb-1">
+              No projects in &ldquo;{activeCategory}&rdquo; yet
             </p>
-            <p className="text-sm text-[#57534E]">
+            <p className="text-sm text-[#A1A1AA]">
               Add entries under this category in{" "}
-              <code className="font-mono text-[#6D28D9]">src/data/projects.js</code>{" "}
-              when ready.
+              <code className="font-mono text-[#C4B5FD]">src/data/projects.js</code>.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredProjects.map((project, idx) => (
               <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="flex flex-col rounded-2xl bg-white border border-[#E7E2DA] p-6 shadow-[0_2px_12px_rgba(28,25,23,0.03)] hover:border-[#DDD6FE] transition-colors"
+                transition={{ duration: 0.3, delay: idx * 0.04 }}
+                className="group flex flex-col rounded-lg bg-[#13131A] border border-[#262635] p-5 hover:border-[#7C3AED]/60 transition-colors"
               >
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#6D28D9] bg-[#EDE9FE]/70 px-2.5 py-0.5 rounded-full">
-                    <FolderGit2 className="w-3 h-3" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#C4B5FD]">
+                    <FolderGit2 className="w-3.5 h-3.5 text-[#8B5CF6]" aria-hidden="true" />
                     {project.category}
                   </span>
-
-                  {project.isPlaceholder && (
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#78716C] border border-dashed border-[#D6CFC7] px-2 py-0.5 rounded">
-                      Sample
-                    </span>
-                  )}
                 </div>
 
-                <h3 className="font-serif text-xl font-medium text-[#1C1917] mb-2">
+                <h3 className="text-lg font-semibold text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors mb-2">
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-[#57534E] leading-relaxed mb-5 flex-1">
+                <p className="text-sm text-[#A1A1AA] leading-relaxed mb-5 flex-1">
                   {project.shortDescription}
                 </p>
 
@@ -103,21 +96,21 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#FAF8F5] border border-[#E7E2DA] text-[#57534E]"
+                      className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#0B0B0F] border border-[#262635] text-[#A1A1AA]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="pt-4 border-t border-[#F3EFEA] flex items-center justify-between gap-2">
+                <div className="pt-3.5 border-t border-[#262635] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6D28D9] hover:text-[#5B21B6] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#C4B5FD] hover:text-white cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>View Details</span>
+                    <span>Details</span>
                   </button>
 
                   <div className="flex items-center gap-2">
@@ -127,9 +120,9 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} GitHub`}
-                        className="p-1.5 rounded-md text-[#57534E] hover:text-[#6D28D9] transition-colors"
+                        className="p-1.5 rounded bg-[#0B0B0F] border border-[#262635] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
                       >
-                        <Github className="w-4 h-4" />
+                        <Github className="w-3.5 h-3.5" />
                       </a>
                     )}
                     {project.liveUrl && (
@@ -138,9 +131,9 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} Live Demo`}
-                        className="p-1.5 rounded-md text-[#57534E] hover:text-[#6D28D9] transition-colors"
+                        className="p-1.5 rounded bg-[#0B0B0F] border border-[#262635] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
                       >
-                        <ExternalLink className="w-4 h-4" />
+                        <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>

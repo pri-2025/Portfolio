@@ -1,9 +1,71 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Eye, Github, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Eye, Github, ShieldCheck, Cpu } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import ProjectModal from "./ProjectModal";
 import { featuredProjects } from "../data/projects";
+
+function ProjectDashboardPreview({ project }) {
+  const isTrustLens = project.id === "trustlens-ai";
+
+  return (
+    <div className="relative w-full h-full bg-[#0B0B0F] bg-dev-dots p-5 sm:p-6 flex flex-col justify-between transition-transform duration-500 group-hover:scale-[1.02]">
+      {/* Top Window Chrome */}
+      <div className="flex items-center justify-between pb-3 border-b border-[#262635]">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-[#A1A1AA]">
+          {isTrustLens ? (
+            <ShieldCheck className="w-3.5 h-3.5 text-[#8B5CF6]" aria-hidden="true" />
+          ) : (
+            <Cpu className="w-3.5 h-3.5 text-[#8B5CF6]" aria-hidden="true" />
+          )}
+          <span>{isTrustLens ? "hybrid-inference-pipeline" : "adversarial-fraud-engine"}</span>
+        </div>
+        <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#7C3AED]/15 text-[#C4B5FD] border border-[#7C3AED]/30">
+          {project.accentTag}
+        </span>
+      </div>
+
+      {/* Architecture Preview Visual */}
+      {isTrustLens ? (
+        <div className="my-auto py-3 space-y-2.5 font-mono text-xs">
+          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#13131A] border border-[#262635]">
+            <span className="text-[#A1A1AA]">Tier 1 · Deterministic Rules</span>
+            <span className="text-[#C4B5FD]">100% precision</span>
+          </div>
+          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#13131A] border border-[#262635]">
+            <span className="text-[#A1A1AA]">Tier 2 · On-Device Gemini Nano</span>
+            <span className="text-[#8B5CF6]">PII Redacted</span>
+          </div>
+          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#13131A] border border-[#262635]">
+            <span className="text-[#A1A1AA]">Tier 3 · Consent-Gated Cloud</span>
+            <span className="text-[#71717A]">Firebase AI Logic</span>
+          </div>
+        </div>
+      ) : (
+        <div className="my-auto py-3 space-y-2.5 font-mono text-xs">
+          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#13131A] border border-[#262635]">
+            <span className="text-[#A1A1AA]">Model · Anomaly & Fraud Detection</span>
+            <span className="text-[#C4B5FD]">PyTorch + XGBoost</span>
+          </div>
+          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#13131A] border border-[#262635]">
+            <span className="text-[#A1A1AA]">Defense · Adversarial Testing & XAI</span>
+            <span className="text-[#8B5CF6]">Robustness</span>
+          </div>
+          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded bg-[#13131A] border border-[#262635]">
+            <span className="text-[#A1A1AA]">Audit · Tamper-Evident Ledger</span>
+            <span className="text-[#71717A]">FastAPI · Spring Boot</span>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Repo Slug */}
+      <div className="pt-2 flex items-center justify-between font-mono text-[11px] text-[#71717A]">
+        <span>pri-2025/{project.id}</span>
+        <span className="text-[#C4B5FD]">active</span>
+      </div>
+    </div>
+  );
+}
 
 export default function FeaturedProjects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -11,78 +73,62 @@ export default function FeaturedProjects() {
   return (
     <section
       id="featured-projects"
-      className="py-20 sm:py-28 border-b border-[#E7E2DA]"
+      className="py-20 sm:py-24 border-b border-[#262635]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
           index="03"
-          eyebrow="Featured Work"
-          title="Selected projects & explorations."
-          subtitle="Focused builds combining applied AI, privacy-conscious architecture, and security."
+          eyebrow="Featured Projects"
+          title="Selected engineering builds."
+          subtitle="Flagship systems combining applied AI, privacy-first architecture, and security."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
           {featuredProjects.map((project, idx) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="group flex flex-col rounded-2xl bg-white border border-[#E7E2DA] overflow-hidden shadow-[0_4px_20px_rgba(28,25,23,0.04)] hover:border-[#DDD6FE] hover:shadow-[0_12px_32px_rgba(109,40,217,0.08)] transition-all duration-300"
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              className="group flex flex-col rounded-lg bg-[#13131A] border border-[#262635] overflow-hidden hover:border-[#7C3AED]/70 transition-colors"
             >
-              {/* Thumbnail / Editorial Preview Placeholder */}
-              <div className="relative h-52 sm:h-60 bg-[#FAF8F5] border-b border-[#E7E2DA] overflow-hidden flex items-center justify-center">
+              {/* Large Project Preview */}
+              <div className="relative h-56 sm:h-64 border-b border-[#262635] overflow-hidden">
                 {project.thumbnail ? (
                   <img
                     src={project.thumbnail}
                     alt={`${project.title} preview`}
-                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 ) : (
-                  <div className="relative w-full h-full bg-editorial-grid flex flex-col items-center justify-center p-6 text-center">
-                    <div className="w-14 h-14 rounded-2xl bg-[#EDE9FE] border border-[#DDD6FE] flex items-center justify-center text-[#6D28D9] mb-3 group-hover:scale-105 transition-transform">
-                      <ShieldCheck className="w-7 h-7" aria-hidden="true" />
-                    </div>
-                    <span className="font-serif text-xl font-medium text-[#1C1917]">
-                      {project.title}
-                    </span>
-                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#78716C] mt-1">
-                      Screenshot / Preview Placeholder
-                    </span>
-                  </div>
-                )}
-
-                {project.accentTag && (
-                  <span className="absolute top-4 left-4 font-mono text-[11px] px-3 py-1 rounded-full bg-white/95 border border-[#E7E2DA] text-[#5B21B6] shadow-xs">
-                    {project.accentTag}
-                  </span>
+                  <ProjectDashboardPreview project={project} />
                 )}
               </div>
 
               {/* Card Content */}
-              <div className="flex-1 flex flex-col p-6 sm:p-8">
+              <div className="flex-1 flex flex-col p-6">
                 <div className="mb-3">
-                  <h3 className="font-serif text-2xl sm:text-[1.75rem] font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors">
                     {project.title}
                   </h3>
                   {project.subtitle && (
-                    <p className="text-sm font-medium text-[#6D28D9] mt-0.5">
+                    <p className="font-mono text-xs text-[#8B5CF6] mt-1">
                       {project.subtitle}
                     </p>
                   )}
                 </div>
 
-                <p className="text-sm sm:text-base text-[#57534E] leading-relaxed mb-6">
+                <p className="text-sm text-[#A1A1AA] leading-relaxed mb-5">
                   {project.shortDescription}
                 </p>
 
-                {/* Tech Tags */}
-                <div className="flex flex-wrap gap-2 mb-7 mt-auto">
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-1.5 mb-6 mt-auto">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E7E2DA] text-[#57534E]"
+                      className="font-mono text-[11px] px-2.5 py-1 rounded bg-[#0B0B0F] border border-[#262635] text-[#C4B5FD]"
                     >
                       {tech}
                     </span>
@@ -90,56 +136,41 @@ export default function FeaturedProjects() {
                 </div>
 
                 {/* Actions */}
-                <div className="pt-5 border-t border-[#F3EFEA] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-[#262635] flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EDE9FE] text-[#5B21B6] text-xs sm:text-sm font-medium hover:bg-[#6D28D9] hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#7C3AED]/15 border border-[#7C3AED]/30 text-[#C4B5FD] text-xs font-medium hover:bg-[#7C3AED] hover:text-white transition-colors cursor-pointer"
                   >
-                    <Eye className="w-4 h-4" aria-hidden="true" />
-                    <span>View Details</span>
+                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Details</span>
                   </button>
 
                   <div className="flex items-center gap-2">
-                    {project.githubUrl ? (
+                    {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} GitHub repository`}
-                        className="p-2 rounded-full border border-[#E7E2DA] text-[#57534E] hover:text-[#6D28D9] hover:border-[#DDD6FE] transition-colors"
-                      >
-                        <Github className="w-4 h-4" />
-                      </a>
-                    ) : (
-                      <span
-                        title="GitHub link configurable in src/data/projects.js"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] border border-[#E7E2DA] text-[#78716C] text-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0B0B0F] border border-[#262635] text-xs font-mono text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
                       >
                         <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Repo</span>
-                      </span>
+                        <span>Code</span>
+                      </a>
                     )}
 
-                    {project.liveUrl ? (
+                    {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} live demo`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#E7E2DA] text-xs font-medium text-[#1C1917] hover:border-[#6D28D9] hover:text-[#6D28D9] transition-colors"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-[#7C3AED] text-white text-xs font-mono hover:bg-[#8B5CF6] transition-colors"
                       >
                         <span>Live</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </a>
-                    ) : (
-                      <span
-                        title="Live demo link configurable in src/data/projects.js"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] border border-[#E7E2DA] text-[#78716C] text-xs"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Demo</span>
-                      </span>
                     )}
                   </div>
                 </div>

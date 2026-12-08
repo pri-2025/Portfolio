@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Phone, Code2, Send, CheckCircle2, ArrowUpRight } from "lucide-react";
+import {
+  Mail,
+  Github,
+  Linkedin,
+  Phone,
+  Code2,
+  Send,
+  CheckCircle2,
+  ArrowUpRight,
+} from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { profile } from "../data/profile";
 
@@ -31,7 +40,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28">
+    <section id="contact" className="py-20 sm:py-24">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
           index="07"
@@ -40,59 +49,34 @@ export default function Contact() {
           subtitle={profile.contact.subtext}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-5 space-y-4"
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-5 space-y-3"
           >
             <a
               href={`mailto:${profile.contact.email}`}
-              className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[#E7E2DA] hover:border-[#DDD6FE] hover:shadow-[0_6px_20px_rgba(109,40,217,0.06)] transition-all"
+              className="group flex items-center justify-between p-4 rounded-lg bg-[#13131A] border border-[#262635] hover:border-[#7C3AED] transition-colors"
             >
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3.5">
+                <div className="w-9 h-9 rounded-md bg-[#7C3AED]/15 border border-[#7C3AED]/30 text-[#C4B5FD] flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
                     Email
                   </span>
-                  <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
+                  <span className="text-sm font-medium text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors">
                     {profile.contact.email}
                   </span>
                 </div>
               </div>
               <ArrowUpRight
-                className="w-4 h-4 text-[#78716C] group-hover:text-[#6D28D9] transition-colors"
-                aria-hidden="true"
-              />
-            </a>
-
-            <a
-              href={profile.contact.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[#E7E2DA] hover:border-[#DDD6FE] hover:shadow-[0_6px_20px_rgba(109,40,217,0.06)] transition-all"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center shrink-0">
-                  <Linkedin className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
-                    LinkedIn
-                  </span>
-                  <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
-                    Connect on LinkedIn
-                  </span>
-                </div>
-              </div>
-              <ArrowUpRight
-                className="w-4 h-4 text-[#78716C] group-hover:text-[#6D28D9] transition-colors"
+                className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] transition-colors"
                 aria-hidden="true"
               />
             </a>
@@ -101,23 +85,48 @@ export default function Contact() {
               href={profile.contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[#E7E2DA] hover:border-[#DDD6FE] hover:shadow-[0_6px_20px_rgba(109,40,217,0.06)] transition-all"
+              className="group flex items-center justify-between p-4 rounded-lg bg-[#13131A] border border-[#262635] hover:border-[#7C3AED] transition-colors"
             >
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3.5">
+                <div className="w-9 h-9 rounded-md bg-[#7C3AED]/15 border border-[#7C3AED]/30 text-[#C4B5FD] flex items-center justify-center shrink-0">
                   <Github className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
                     GitHub
                   </span>
-                  <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
+                  <span className="text-sm font-medium text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors">
                     github.com/pri-2025
                   </span>
                 </div>
               </div>
               <ArrowUpRight
-                className="w-4 h-4 text-[#78716C] group-hover:text-[#6D28D9] transition-colors"
+                className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] transition-colors"
+                aria-hidden="true"
+              />
+            </a>
+
+            <a
+              href={profile.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between p-4 rounded-lg bg-[#13131A] border border-[#262635] hover:border-[#7C3AED] transition-colors"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="w-9 h-9 rounded-md bg-[#7C3AED]/15 border border-[#7C3AED]/30 text-[#C4B5FD] flex items-center justify-center shrink-0">
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
+                    LinkedIn
+                  </span>
+                  <span className="text-sm font-medium text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors">
+                    linkedin.com/in/prisha-b-parikh
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight
+                className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] transition-colors"
                 aria-hidden="true"
               />
             </a>
@@ -127,23 +136,23 @@ export default function Contact() {
                 href={profile.contact.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[#E7E2DA] hover:border-[#DDD6FE] hover:shadow-[0_6px_20px_rgba(109,40,217,0.06)] transition-all"
+                className="group flex items-center justify-between p-4 rounded-lg bg-[#13131A] border border-[#262635] hover:border-[#7C3AED] transition-colors"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-9 h-9 rounded-md bg-[#7C3AED]/15 border border-[#7C3AED]/30 text-[#C4B5FD] flex items-center justify-center shrink-0">
                     <Code2 className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
                       LeetCode
                     </span>
-                    <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
+                    <span className="text-sm font-medium text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors">
                       leetcode.com/pbp_404
                     </span>
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#78716C] group-hover:text-[#6D28D9] transition-colors"
+                  className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -152,53 +161,46 @@ export default function Contact() {
             {profile.contact.phone && (
               <a
                 href={`tel:${profile.contact.phone.replace(/\s+/g, "")}`}
-                className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[#E7E2DA] hover:border-[#DDD6FE] hover:shadow-[0_6px_20px_rgba(109,40,217,0.06)] transition-all"
+                className="group flex items-center justify-between p-4 rounded-lg bg-[#13131A] border border-[#262635] hover:border-[#7C3AED] transition-colors"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-9 h-9 rounded-md bg-[#7C3AED]/15 border border-[#7C3AED]/30 text-[#C4B5FD] flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
                       Phone
                     </span>
-                    <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
+                    <span className="text-sm font-medium text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors">
                       {profile.contact.phone}
                     </span>
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#78716C] group-hover:text-[#6D28D9] transition-colors"
+                  className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] transition-colors"
                   aria-hidden="true"
                 />
               </a>
-            )}
-
-            {profile.contact.isPlaceholderContact && (
-              <p className="text-xs text-[#78716C] font-mono pt-1">
-                * Placeholder contact links — update in{" "}
-                <span className="text-[#6D28D9]">src/data/profile.js</span>.
-              </p>
             )}
           </motion.div>
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.45, delay: 0.08 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
             className="lg:col-span-7"
           >
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl bg-white border border-[#E7E2DA] p-6 sm:p-8 shadow-[0_4px_20px_rgba(28,25,23,0.03)] space-y-5"
+              className="rounded-lg bg-[#13131A] border border-[#262635] p-6 sm:p-7 space-y-5"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#57534E] mb-2"
+                    className="block font-mono text-xs uppercase tracking-wider text-[#A1A1AA] mb-2"
                   >
                     Name
                   </label>
@@ -210,14 +212,14 @@ export default function Contact() {
                     value={formState.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] text-sm text-[#1C1917] placeholder:text-[#78716C]/70 focus:border-[#6D28D9] focus:bg-white transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-md bg-[#0B0B0F] border border-[#262635] text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#7C3AED] transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#57534E] mb-2"
+                    className="block font-mono text-xs uppercase tracking-wider text-[#A1A1AA] mb-2"
                   >
                     Email
                   </label>
@@ -229,7 +231,7 @@ export default function Contact() {
                     value={formState.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] text-sm text-[#1C1917] placeholder:text-[#78716C]/70 focus:border-[#6D28D9] focus:bg-white transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-md bg-[#0B0B0F] border border-[#262635] text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#7C3AED] transition-colors"
                   />
                 </div>
               </div>
@@ -237,7 +239,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs uppercase tracking-wider text-[#57534E] mb-2"
+                  className="block font-mono text-xs uppercase tracking-wider text-[#A1A1AA] mb-2"
                 >
                   Message
                 </label>
@@ -248,15 +250,15 @@ export default function Contact() {
                   required
                   value={formState.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your idea, project, or opportunity..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] text-sm text-[#1C1917] placeholder:text-[#78716C]/70 focus:border-[#6D28D9] focus:bg-white transition-colors resize-y"
+                  placeholder="Tell me about your idea, project, or internship opportunity..."
+                  className="w-full px-3.5 py-3 rounded-md bg-[#0B0B0F] border border-[#262635] text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#7C3AED] transition-colors resize-y"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#6D28D9] text-white text-sm font-medium hover:bg-[#5B21B6] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#7C3AED] text-white text-sm font-medium hover:bg-[#8B5CF6] transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>Send Message</span>
@@ -265,10 +267,10 @@ export default function Contact() {
                 {submitted && (
                   <span
                     role="status"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#5B21B6]"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#C4B5FD]"
                   >
                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                    Opening your email client...
+                    Opening email client...
                   </span>
                 )}
               </div>

@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Terminal } from "lucide-react";
 import { profile } from "../data/profile";
 
 const navItems = [
   { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
-  { id: "featured-projects", label: "Featured" },
-  { id: "all-projects", label: "Projects" },
+  { id: "featured-projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
@@ -19,7 +18,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
@@ -27,7 +26,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["hero", ...navItems.map((item) => item.id)];
+    const sectionIds = ["hero", ...navItems.map((item) => item.id), "all-projects"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -38,7 +37,11 @@ export default function Navbar() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
+            const id =
+              entry.target.id === "all-projects"
+                ? "featured-projects"
+                : entry.target.id;
+            setActiveId(id);
           }
         });
       },
@@ -62,15 +65,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? "bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E7E2DA] shadow-[0_1px_12px_rgba(28,25,23,0.04)]"
-          : "bg-[#FAF8F5]/75 border-b border-transparent"
+          ? "bg-[#0B0B0F]/90 backdrop-blur-md border-b border-[#262635]"
+          : "bg-[#0B0B0F]/70 border-b border-transparent"
       }`}
     >
       <nav
         aria-label="Primary navigation"
-        className="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between"
+        className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
       >
         <a
           href="#hero"
@@ -78,13 +81,14 @@ export default function Navbar() {
             e.preventDefault();
             handleNavClick("hero");
           }}
-          className="group flex items-center gap-2.5 text-[#1C1917] focus-visible:rounded-md"
+          className="group flex items-center gap-2.5 text-[#F4F4F5] focus-visible:rounded-md"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#EDE9FE] border border-[#DDD6FE] flex items-center justify-center font-serif text-sm font-semibold text-[#6D28D9] group-hover:bg-[#6D28D9] group-hover:text-white transition-colors">
-            {profile.initials}
+          <span className="w-8 h-8 rounded-md bg-[#13131A] border border-[#262635] group-hover:border-[#7C3AED] flex items-center justify-center text-[#C4B5FD] transition-colors">
+            <Terminal className="w-4 h-4" aria-hidden="true" />
           </span>
-          <span className="font-serif text-lg font-medium tracking-tight">
-            {profile.name}
+          <span className="font-mono text-sm font-medium tracking-tight">
+            <span className="text-[#F4F4F5]">{profile.name}</span>
+            <span className="text-[#7C3AED]">.dev</span>
           </span>
         </a>
 
@@ -101,10 +105,10 @@ export default function Navbar() {
                     handleNavClick(item.id);
                   }}
                   aria-current={isActive ? "page" : undefined}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[#EDE9FE] text-[#5B21B6]"
-                      : "text-[#57534E] hover:text-[#1C1917] hover:bg-[#F3EFEA]"
+                      ? "bg-[#7C3AED]/15 text-[#C4B5FD] border border-[#7C3AED]/30"
+                      : "text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-[#13131A] border border-transparent"
                   }`}
                 >
                   {item.label}
@@ -121,7 +125,7 @@ export default function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="md:hidden p-2 rounded-lg text-[#1C1917] hover:bg-[#F3EFEA] transition-colors"
+          className="md:hidden p-2 rounded-md text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-[#13131A] border border-[#262635] transition-colors"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -131,7 +135,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden bg-[#FAF8F5] border-b border-[#E7E2DA] px-5 pb-5 pt-2"
+          className="md:hidden bg-[#0B0B0F] border-b border-[#262635] px-5 pb-5 pt-2"
         >
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => {
@@ -144,10 +148,10 @@ export default function Navbar() {
                       e.preventDefault();
                       handleNavClick(item.id);
                     }}
-                    className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    className={`block px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-[#EDE9FE] text-[#5B21B6]"
-                        : "text-[#57534E] hover:bg-[#F3EFEA] hover:text-[#1C1917]"
+                        ? "bg-[#7C3AED]/15 text-[#C4B5FD] border border-[#7C3AED]/30"
+                        : "text-[#A1A1AA] hover:bg-[#13131A] hover:text-[#F4F4F5]"
                     }`}
                   >
                     {item.label}

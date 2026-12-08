@@ -7,10 +7,22 @@ import {
   Linkedin,
   Mail,
   Code2,
-  Sparkles,
+  GitBranch,
+  Terminal,
   CheckCircle2,
 } from "lucide-react";
 import { profile } from "../data/profile";
+
+const codeLines = [
+  { num: 1, content: <><span className="text-[#C4B5FD]">const</span> <span className="text-[#F4F4F5]">developer</span> <span className="text-[#71717A]">=</span> <span className="text-[#A1A1AA]">{"{"}</span></> },
+  { num: 2, content: <>{"  "}<span className="text-[#A1A1AA]">name:</span> <span className="text-[#A78BFA]">"Prisha Parikh"</span>,</> },
+  { num: 3, content: <>{"  "}<span className="text-[#A1A1AA]">institution:</span> <span className="text-[#A78BFA]">"Cummins College, Pune"</span>,</> },
+  { num: 4, content: <>{"  "}<span className="text-[#A1A1AA]">degree:</span> <span className="text-[#A78BFA]">"B.Tech Computer Engg"</span>,</> },
+  { num: 5, content: <>{"  "}<span className="text-[#A1A1AA]">focus:</span> [<span className="text-[#C4B5FD]">"Full-Stack"</span>, <span className="text-[#C4B5FD]">"Backend"</span>, <span className="text-[#C4B5FD]">"AI/ML"</span>],</> },
+  { num: 6, content: <>{"  "}<span className="text-[#A1A1AA]">stack:</span> [<span className="text-[#C4B5FD]">"Java"</span>, <span className="text-[#C4B5FD]">"Python"</span>, <span className="text-[#C4B5FD]">"React"</span>, <span className="text-[#C4B5FD]">"PyTorch"</span>],</> },
+  { num: 7, content: <>{"  "}<span className="text-[#A1A1AA]">building:</span> [<span className="text-[#A78BFA]">"TrustLens AI"</span>, <span className="text-[#A78BFA]">"GhostWire"</span>],</> },
+  { num: 8, content: <><span className="text-[#A1A1AA]">{"}"}</span>;</> },
+];
 
 export default function Hero() {
   const [resumeNotice, setResumeNotice] = useState(false);
@@ -26,54 +38,59 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative pt-12 pb-20 sm:pt-20 sm:pb-28 md:pt-24 md:pb-32 overflow-hidden border-b border-[#E7E2DA]"
+      className="relative pt-14 pb-20 sm:pt-20 sm:pb-28 md:pt-24 md:pb-32 overflow-hidden border-b border-[#262635]"
     >
-      {/* Subtle architectural dot background */}
+      {/* Subtle developer grid background */}
       <div
-        className="absolute inset-0 bg-editorial-grid opacity-45 pointer-events-none"
+        className="absolute inset-0 bg-dev-grid pointer-events-none"
+        aria-hidden="true"
+      />
+      {/* Subtle top-right radial ambient glow (restrained) */}
+      <div
+        className="absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#7C3AED]/10 blur-[120px] pointer-events-none"
         aria-hidden="true"
       />
 
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Editorial Column */}
+          {/* Left Developer Intro */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
           >
-            {/* Role ribbon */}
-            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDE9FE] border border-[#DDD6FE] text-[#5B21B6] text-xs sm:text-sm font-medium mb-6">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{profile.roles.join("  |  ")}</span>
+            {/* Status Indicator */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#13131A] border border-[#262635] text-xs font-mono text-[#A1A1AA] mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#8B5CF6]" />
+              <span>B.Tech CE &apos;28 · {profile.location}</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[3.85rem] leading-[1.08] tracking-tight text-[#1C1917] font-medium">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#F4F4F5] leading-[1.08]">
               {profile.headline}
             </h1>
 
-            <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[#6D28D9]">
+            <p className="mt-3 text-xl sm:text-2xl font-semibold text-[#C4B5FD]">
               {profile.supportingText}
             </p>
 
-            <p className="mt-5 text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl">
+            <p className="mt-5 text-base sm:text-lg text-[#A1A1AA] leading-relaxed max-w-xl">
               {profile.heroIntro}
             </p>
 
             {/* Primary CTA Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#featured-projects"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#6D28D9] text-white text-sm font-medium hover:bg-[#5B21B6] transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#7C3AED] text-white text-sm font-medium hover:bg-[#8B5CF6] transition-colors"
               >
-                View Projects
+                <span>View Projects</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-[#E7E2DA] text-[#1C1917] text-sm font-medium hover:border-[#6D28D9] hover:text-[#6D28D9] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#13131A] border border-[#262635] text-[#F4F4F5] text-sm font-medium hover:border-[#7C3AED] hover:text-[#C4B5FD] transition-colors"
               >
                 Contact Me
               </a>
@@ -82,7 +99,7 @@ export default function Hero() {
                 href={profile.resume.available ? profile.resume.url : "#resume-placeholder"}
                 download={profile.resume.available ? profile.resume.filename : undefined}
                 onClick={handleResumeClick}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#F3EFEA] text-[#1C1917] text-sm font-medium hover:bg-[#EDE9FE] hover:text-[#5B21B6] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#13131A] border border-[#262635] text-[#A1A1AA] text-sm font-medium hover:text-[#F4F4F5] hover:border-[#3F3F52] transition-colors"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 <span>Resume</span>
@@ -92,162 +109,113 @@ export default function Hero() {
             {resumeNotice && (
               <div
                 role="status"
-                className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#EDE9FE] border border-[#DDD6FE] text-xs sm:text-sm text-[#5B21B6]"
+                className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#13131A] border border-[#7C3AED]/40 text-xs sm:text-sm text-[#C4B5FD]"
               >
                 <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
-                  Resume PDF placeholder: add{" "}
-                  <code className="font-mono font-medium">
-                    public/{profile.resume.filename}
-                  </code>{" "}
-                  and enable it in <code className="font-mono">profile.js</code>.
+                  Add <code className="font-mono">public/{profile.resume.filename}</code> and set{" "}
+                  <code className="font-mono">resume.available: true</code> in{" "}
+                  <code className="font-mono">profile.js</code>.
                 </span>
               </div>
             )}
 
-            {/* Social Links */}
-            <div className="mt-8 pt-6 border-t border-[#E7E2DA] flex flex-wrap items-center gap-5">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#78716C]">
-                Connect
+            {/* Developer Links */}
+            <div className="mt-8 pt-6 border-t border-[#262635] flex flex-wrap items-center gap-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#71717A]">
+                Profiles
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <a
                   href={profile.contact.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="p-2.5 rounded-full bg-white border border-[#E7E2DA] text-[#57534E] hover:text-[#6D28D9] hover:border-[#DDD6FE] hover:bg-[#EDE9FE]/50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#13131A] border border-[#262635] text-xs font-mono text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
                 >
-                  <Github className="w-4 h-4" />
+                  <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>GitHub</span>
                 </a>
                 <a
                   href={profile.contact.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="p-2.5 rounded-full bg-white border border-[#E7E2DA] text-[#57534E] hover:text-[#6D28D9] hover:border-[#DDD6FE] hover:bg-[#EDE9FE]/50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#13131A] border border-[#262635] text-xs font-mono text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
                 >
-                  <Linkedin className="w-4 h-4" />
+                  <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={profile.contact.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LeetCode profile"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#13131A] border border-[#262635] text-xs font-mono text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
+                >
+                  <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>LeetCode</span>
                 </a>
                 <a
                   href={`mailto:${profile.contact.email}`}
                   aria-label="Send email"
-                  className="p-2.5 rounded-full bg-white border border-[#E7E2DA] text-[#57534E] hover:text-[#6D28D9] hover:border-[#DDD6FE] hover:bg-[#EDE9FE]/50 transition-colors"
+                  className="p-1.5 rounded-md bg-[#13131A] border border-[#262635] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                 </a>
-                {profile.contact.leetcode && (
-                  <a
-                    href={profile.contact.leetcode}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LeetCode profile"
-                    className="p-2.5 rounded-full bg-white border border-[#E7E2DA] text-[#57534E] hover:text-[#6D28D9] hover:border-[#DDD6FE] hover:bg-[#EDE9FE]/50 transition-colors"
-                  >
-                    <Code2 className="w-4 h-4" />
-                  </a>
-                )}
               </div>
             </div>
           </motion.div>
 
-          {/* Right Creative Editorial Visual Composition */}
+          {/* Right Technical Code Editor + Terminal Composition */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
           >
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Offset lavender geometric frame */}
-              <div
-                className="absolute -top-3 -right-3 w-full h-full rounded-2xl border border-[#DDD6FE] bg-[#EDE9FE]/45"
-                aria-hidden="true"
-              />
-
-              {/* Main Editorial Specimen Card */}
-              <div className="relative rounded-2xl bg-white border border-[#E7E2DA] p-6 sm:p-8 shadow-[0_8px_30px_rgba(28,25,23,0.05)]">
-                {/* Top metadata bar */}
-                <div className="flex items-center justify-between pb-4 border-b border-[#E7E2DA]">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#78716C]">
-                    Portfolio · Ed. 2026
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#6D28D9]">
-                    <span className="w-2 h-2 rounded-full bg-[#6D28D9]" />
-                    {profile.location}
+            <div className="rounded-lg bg-[#13131A] border border-[#262635] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+              {/* Editor Top Bar */}
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#0F0F15] border-b border-[#262635]">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F52]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F52]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#3F3F52]" />
+                  <span className="ml-2 font-mono text-xs text-[#A1A1AA]">
+                    developer.config.ts
                   </span>
                 </div>
-
-                {/* Geometric editorial emblem */}
-                <div className="my-7 flex items-center justify-center">
-                  <div className="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center">
-                    <svg
-                      viewBox="0 0 180 180"
-                      className="w-full h-full"
-                      aria-hidden="true"
-                    >
-                      <circle
-                        cx="90"
-                        cy="90"
-                        r="82"
-                        fill="none"
-                        stroke="#E7E2DA"
-                        strokeWidth="1"
-                        strokeDasharray="4 4"
-                      />
-                      <circle
-                        cx="90"
-                        cy="90"
-                        r="62"
-                        fill="#FAF8F5"
-                        stroke="#DDD6FE"
-                        strokeWidth="1.5"
-                      />
-                      <rect
-                        x="48"
-                        y="48"
-                        width="84"
-                        height="84"
-                        rx="12"
-                        fill="none"
-                        stroke="#A78BFA"
-                        strokeWidth="1"
-                        transform="rotate(15 90 90)"
-                      />
-                      <circle cx="90" cy="8" r="3" fill="#6D28D9" />
-                      <circle cx="172" cy="90" r="2.5" fill="#A78BFA" />
-                    </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <span className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917] tracking-tight">
-                        {profile.initials}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#6D28D9] mt-1">
-                        CE · AI/ML
-                      </span>
-                    </div>
-                  </div>
+                <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#C4B5FD]">
+                  <GitBranch className="w-3 h-3" aria-hidden="true" />
+                  <span>main</span>
                 </div>
+              </div>
 
-                {/* Editorial index list */}
-                <div className="space-y-3 pt-4 border-t border-[#E7E2DA]">
-                  <div className="flex items-center justify-between text-xs sm:text-sm">
-                    <span className="text-[#78716C]">Institution</span>
-                    <span className="font-medium text-[#1C1917] text-right">
-                      Cummins College, Pune
+              {/* Code Body */}
+              <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto">
+                {codeLines.map((line) => (
+                  <div key={line.num} className="flex">
+                    <span className="w-7 shrink-0 select-none text-[#525263] text-right pr-3">
+                      {line.num}
                     </span>
+                    <pre className="whitespace-pre text-[#F4F4F5]">{line.content}</pre>
                   </div>
-                  <div className="flex items-center justify-between text-xs sm:text-sm">
-                    <span className="text-[#78716C]">Discipline</span>
-                    <span className="font-medium text-[#1C1917]">
-                      Computer Engineering
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs sm:text-sm">
-                    <span className="text-[#78716C]">Focus</span>
-                    <span className="font-medium text-[#6D28D9]">
-                      AI/ML & Software
-                    </span>
-                  </div>
+                ))}
+              </div>
+
+              {/* Integrated Terminal Output */}
+              <div className="bg-[#0B0B0F] border-t border-[#262635] px-4 py-3 font-mono text-xs">
+                <div className="flex items-center gap-2 text-[#71717A] mb-1.5">
+                  <Terminal className="w-3.5 h-3.5 text-[#8B5CF6]" aria-hidden="true" />
+                  <span>terminal</span>
+                </div>
+                <div className="space-y-1 text-[#A1A1AA]">
+                  <p>
+                    <span className="text-[#8B5CF6]">$</span> gh repo list pri-2025 --limit 25
+                  </p>
+                  <p className="text-[#C4B5FD]">
+                    ✓ 25+ public repositories · Meta PyTorch OpenEnv Top 800 / ~31,000
+                  </p>
                 </div>
               </div>
             </div>

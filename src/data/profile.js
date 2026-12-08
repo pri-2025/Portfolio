@@ -1,15 +1,16 @@
 export const profile = {
   name: "Prisha Parikh",
   initials: "PP",
-  headline: "Hi, I'm Prisha Parikh.",
-  supportingText: "Building, experimenting and learning through technology.",
+  handle: "pri-2025",
+  headline: "Hi, I'm Prisha.",
+  supportingText: "Developer & AI/ML Enthusiast",
   roles: [
     "Computer Engineering Student",
+    "Full-Stack & Backend Developer",
     "AI/ML Enthusiast",
-    "Developer",
   ],
   heroIntro:
-    "Third-year B.Tech Computer Engineering student building scalable, high-traffic web platforms, backend systems, and applied machine learning solutions.",
+    "I build software, explore intelligent systems and turn ideas into working products.",
   location: "Pune, Maharashtra",
   college: "MKSSS Cummins College of Engineering for Women, Pune",
   degree: "B.Tech, Computer Engineering (CGPA: 8.4/10)",
