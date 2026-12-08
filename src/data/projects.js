@@ -14,97 +14,160 @@ export const featuredProjects = [
     subtitle: "Privacy-First Scam Message Detection",
     category: "AI / ML",
     shortDescription:
-      "A privacy-first AI-powered scam message detection system utilizing hybrid on-device and cloud inference to help users evaluate suspicious messages without compromising sensitive data.",
+      "Privacy-first scam checker (TypeScript, React, Chrome MV3) using Firebase AI Logic hybrid inference: rules → on-device Gemini Nano → consent-gated cloud Gemini, with App Check, Remote Config, and Hosting.",
     details: [
-      "Designed around privacy-first principles with hybrid on-device and cloud inference.",
-      "Built to analyze suspicious messages using Gemini Nano alongside cloud fallback.",
-      "Configurable placeholder — add architecture notes, screenshots, or deployment details here.",
+      "Hybrid inference pipeline: deterministic rules → on-device Gemini Nano → consent-gated cloud Gemini.",
+      "Enforced privacy in code via PII redaction, consent previews, and local-only mode.",
+      "Evaluated on a held-out set: 100% precision with 0 false positives at the rules tier; reduced model false positives from 20 to 1 of 22 legitimate messages.",
     ],
-    technologies: ["React", "Firebase", "Gemini Nano", "JavaScript"],
-    thumbnail: null, // Optional: path to image in src/assets/ or public/
-    githubUrl: "", // Add GitHub repository URL when ready
-    liveUrl: "", // Add live demo URL when ready
-    accentTag: "Featured · Hybrid AI",
+    technologies: ["TypeScript", "React", "Chrome MV3", "Firebase AI Logic", "Gemini Nano"],
+    thumbnail: null,
+    githubUrl: "https://github.com/pri-2025/TrustLens-AI",
+    liveUrl: "https://trustlens-ai-2325f.web.app",
+    accentTag: "Featured · Hybrid GenAI",
   },
   {
-    id: "ghost-protocol",
-    title: "Ghost Protocol / GhostWire",
-    subtitle: "Financial Fraud Detection & Security",
+    id: "ghostwire",
+    title: "GhostWire",
+    subtitle: "Adversarial-Resilient Financial Security",
     category: "FinTech / Cybersecurity",
     shortDescription:
-      "A financial fraud detection and security-focused project exploring anomaly awareness, transaction safety, and resilient system design.",
+      "AI-powered financial security platform that detects fraudulent transactions and defends against adversarial ML attacks using robust anomaly detection, adversarial testing, explainable AI, and tamper-evident transaction auditing.",
     details: [
-      "Focused on financial fraud detection workflows and security-first engineering.",
-      "Configurable placeholder — update with exact stack, system architecture, and repository links.",
+      "Combines PyTorch and XGBoost for fraud detection and adversarial robustness testing.",
+      "Includes explainable AI outputs and tamper-evident transaction auditing.",
+      "Backend powered by FastAPI and Java Spring Boot.",
     ],
-    technologies: ["FinTech", "Security", "Configurable Stack"],
+    technologies: ["Python", "PyTorch", "XGBoost", "FastAPI", "Java Spring Boot"],
     thumbnail: null,
-    githubUrl: "",
-    liveUrl: "",
+    githubUrl: "https://github.com/pri-2025/GhostWire",
+    liveUrl: "https://pri-2025.github.io/GhostWire/",
     accentTag: "Featured · FinTech Security",
   },
 ];
 
-// Additional projects displayed in the "All Projects" filterable grid.
-// Edit, add, or remove entries here without touching any UI component.
 export const allProjects = [
   {
-    id: "sample-web-project",
-    title: "Project Placeholder — Web Application",
+    id: "anvay-blockcity",
+    title: "Anvay: BlockCity",
     category: "Web Development",
     shortDescription:
-      "Editable sample entry for a full-stack or frontend web project. Replace with your project summary and links.",
+      "Built the live scoring platform for MLSC's flagship Web3 event, used by 120+ participants on event day. Engineered a zero-downtime mid-event migration from Firebase (51K reads in <5 mins) to MongoDB.",
     details: [
-      "Editable project detail bullet 1.",
-      "Editable project detail bullet 2.",
+      "Served 120+ concurrent participants during MLSC's flagship Web3 event.",
+      "Handled traffic spike of 51K Firebase reads in under 5 minutes.",
+      "Migrated the entire database to MongoDB mid-event with zero disruption.",
     ],
-    technologies: ["React", "Tailwind CSS", "JavaScript"],
-    githubUrl: "",
-    liveUrl: "",
-    isPlaceholder: true,
+    technologies: ["JavaScript", "Firebase", "MongoDB", "JWT"],
+    githubUrl: "https://github.com/pri-2025/Anvay_MLSC_Webiste",
+    liveUrl: "https://anvay-mlsc-website-psi.vercel.app",
   },
   {
-    id: "sample-ml-project",
-    title: "Project Placeholder — ML Experiment",
+    id: "openenv-hackathon",
+    title: "Adversarial Resume Screening Env",
     category: "AI / ML",
     shortDescription:
-      "Editable sample entry for a machine learning model, notebook, or applied AI experiment.",
+      "Submission for the Meta PyTorch OpenEnv Hackathon (2026) — placed Top 800 out of ~31,000 participants globally.",
     details: [
-      "Editable project detail bullet 1.",
-      "Editable project detail bullet 2.",
+      "Explored adversarial robustness in automated resume screening environments.",
+      "Placed Top 800 out of ~31,000 participants at the Meta PyTorch OpenEnv Hackathon.",
     ],
-    technologies: ["Python", "Scikit-Learn", "Data Analysis"],
-    githubUrl: "",
+    technologies: ["Python", "PyTorch", "OpenEnv"],
+    githubUrl: "https://github.com/pri-2025/OpenEnv-Meta-Hackathon---Adversarial-Resume-Screening-Environment",
     liveUrl: "",
-    isPlaceholder: true,
   },
   {
-    id: "sample-software-project",
-    title: "Project Placeholder — Software Tool",
+    id: "qfse-fintech",
+    title: "QFSE — Pre-Delinquency Analytics",
+    category: "FinTech / Cybersecurity",
+    shortDescription:
+      "Fintech analytics dashboard prototype for pre-delinquency monitoring and risk visualization, developed in React & TypeScript for a hackathon demo.",
+    details: [
+      "Visualizes pre-delinquency risk signals and financial health indicators.",
+      "Built with TypeScript and React for rapid hackathon prototyping.",
+    ],
+    technologies: ["TypeScript", "React", "FinTech"],
+    githubUrl: "https://github.com/pri-2025/QFSE",
+    liveUrl: "",
+  },
+  {
+    id: "aiml-ds-bootcamp",
+    title: "AI/ML & Data Science Bootcamp",
+    category: "AI / ML",
+    shortDescription:
+      "End-to-end ML projects: heart disease classification, bulldozer price regression, and dog breed identification using TensorFlow & transfer learning.",
+    details: [
+      "Classification, regression, and computer vision pipelines in Jupyter Notebooks.",
+      "Applied Scikit-Learn, Pandas, NumPy, Matplotlib, and TensorFlow transfer learning.",
+    ],
+    technologies: ["Python", "Scikit-Learn", "TensorFlow", "Pandas"],
+    githubUrl: "https://github.com/pri-2025/AI-ML_DS-Bootcamp",
+    liveUrl: "",
+  },
+  {
+    id: "hotel-management-system",
+    title: "Hotel Management System",
     category: "Software Development",
     shortDescription:
-      "Editable sample entry for a core software engineering, CLI, or algorithmic project.",
+      "Java Swing & MySQL-based desktop application built as part of Internshala's Core Java course using JDBC and the DAO design pattern.",
     details: [
-      "Editable project detail bullet 1.",
-      "Editable project detail bullet 2.",
+      "Implements Object-Oriented Programming and the DAO design pattern.",
+      "Connects Java Swing UI to a MySQL database via JDBC.",
     ],
-    technologies: ["Java", "C++", "Data Structures"],
-    githubUrl: "",
+    technologies: ["Java", "Swing", "MySQL", "JDBC", "DAO"],
+    githubUrl: "https://github.com/pri-2025/Hotel-Management-System",
     liveUrl: "",
-    isPlaceholder: true,
   },
   {
-    id: "sample-other-project",
-    title: "Project Placeholder — Community / Other",
-    category: "Other",
+    id: "restaurant-management-system",
+    title: "Restaurant Management System",
+    category: "Software Development",
     shortDescription:
-      "Editable sample entry for workshops, open-source contributions, or interdisciplinary builds.",
+      "2nd-semester group project focusing on core Java concepts: managing menus, placing orders, applying discounts, and processing payments.",
     details: [
-      "Editable project detail bullet 1.",
+      "Demonstrates OOP, control flow, and exception handling in Java.",
     ],
-    technologies: ["Open Source", "Documentation"],
-    githubUrl: "",
+    technologies: ["Java", "OOP"],
+    githubUrl: "https://github.com/pri-2025/Restaurant-Management-System",
     liveUrl: "",
-    isPlaceholder: true,
+  },
+  {
+    id: "dsa-assignments",
+    title: "Data Structures & Algorithms (Java)",
+    category: "Software Development",
+    shortDescription:
+      "Semester 3 Data Structures and Algorithms assignments implemented in Java through menu-driven programs and problem-solving tasks.",
+    details: [
+      "Covers practical applications of core data structures in Java.",
+    ],
+    technologies: ["Java", "DSA"],
+    githubUrl: "https://github.com/pri-2025/Assignments_DSA",
+    liveUrl: "",
+  },
+  {
+    id: "mlsc-website",
+    title: "MLSC CCEW Chapter Website",
+    category: "Web Development",
+    shortDescription:
+      "Web platform for Microsoft Learn Student Chapter at Cummins College of Engineering for Women, Pune.",
+    details: [
+      "Developed as Web Dev Architect for MLSC CCEW.",
+    ],
+    technologies: ["JavaScript", "React", "Vercel"],
+    githubUrl: "https://github.com/pri-2025/MLSC-Website",
+    liveUrl: "https://mlsc-website-rho.vercel.app",
+  },
+  {
+    id: "mozilla-club-website",
+    title: "Mozilla Campus Club Website",
+    category: "Web Development",
+    shortDescription:
+      "Community website for Mozilla Campus Club CCEW showcasing events, workshops, and student initiatives.",
+    details: [
+      "Hosted on GitHub Pages for the campus Mozilla community.",
+    ],
+    technologies: ["HTML", "CSS", "GitHub Pages"],
+    githubUrl: "https://github.com/pri-2025/Mozilla-Club-Website",
+    liveUrl: "https://mozilla-campus-club-cummins.github.io/Mozilla-Club-Website/",
   },
 ];

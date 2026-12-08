@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Code2 } from "lucide-react";
 import { profile } from "../data/profile";
 
 const footerLinks = [
@@ -77,6 +77,17 @@ export default function Footer() {
             >
               <Mail className="w-4 h-4" />
             </a>
+            {profile.contact.leetcode && (
+              <a
+                href={profile.contact.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode"
+                className="p-2 rounded-full text-[#57534E] hover:text-[#6D28D9] hover:bg-[#EDE9FE]/60 transition-colors"
+              >
+                <Code2 className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>

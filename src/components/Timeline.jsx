@@ -120,6 +120,12 @@ export default function Timeline() {
                       {item.link && (
                         <a
                           href={item.link}
+                          target={item.link.startsWith("http") ? "_blank" : undefined}
+                          rel={
+                            item.link.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#6D28D9] hover:text-[#5B21B6]"
                         >
                           <span>Explore</span>

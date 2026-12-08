@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Send, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { Mail, Github, Linkedin, Phone, Code2, Send, CheckCircle2, ArrowUpRight } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { profile } from "../data/profile";
 
@@ -112,7 +112,7 @@ export default function Contact() {
                     GitHub
                   </span>
                   <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
-                    Explore Repositories
+                    github.com/pri-2025
                   </span>
                 </div>
               </div>
@@ -121,6 +121,58 @@ export default function Contact() {
                 aria-hidden="true"
               />
             </a>
+
+            {profile.contact.leetcode && (
+              <a
+                href={profile.contact.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[#E7E2DA] hover:border-[#DDD6FE] hover:shadow-[0_6px_20px_rgba(109,40,217,0.06)] transition-all"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center shrink-0">
+                    <Code2 className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+                      LeetCode
+                    </span>
+                    <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
+                      leetcode.com/pbp_404
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#78716C] group-hover:text-[#6D28D9] transition-colors"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+
+            {profile.contact.phone && (
+              <a
+                href={`tel:${profile.contact.phone.replace(/\s+/g, "")}`}
+                className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[#E7E2DA] hover:border-[#DDD6FE] hover:shadow-[0_6px_20px_rgba(109,40,217,0.06)] transition-all"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#6D28D9] flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+                      Phone
+                    </span>
+                    <span className="text-sm sm:text-base font-medium text-[#1C1917] group-hover:text-[#6D28D9] transition-colors">
+                      {profile.contact.phone}
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#78716C] group-hover:text-[#6D28D9] transition-colors"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
 
             {profile.contact.isPlaceholderContact && (
               <p className="text-xs text-[#78716C] font-mono pt-1">

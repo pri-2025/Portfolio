@@ -9,43 +9,45 @@ export const profile = {
     "Developer",
   ],
   heroIntro:
-    "Undergraduate Computer Engineering student crafting thoughtful software, exploring applied machine learning, and learning by building real-world systems.",
-  location: "Pune, India",
-  college: "Cummins College of Engineering for Women, Pune",
-  degree: "B.Tech in Computer Engineering",
+    "Third-year B.Tech Computer Engineering student building scalable, high-traffic web platforms, backend systems, and applied machine learning solutions.",
+  location: "Pune, Maharashtra",
+  college: "MKSSS Cummins College of Engineering for Women, Pune",
+  degree: "B.Tech, Computer Engineering (CGPA: 8.4/10)",
   about: {
     summary:
-      "I am a Computer Engineering student at Cummins College of Engineering for Women, Pune, with a strong curiosity for how intelligent systems and clean software architecture come together to solve everyday problems.",
+      "I am a third-year B.Tech Computer Engineering student at MKSSS Cummins College of Engineering for Women, Pune (2024–2028), passionate about building technology for real-world impact across full-stack development, backend systems, and applied machine learning.",
     secondary:
-      "My learning journey centers on hands-on experimentation—whether that means prototyping privacy-first AI applications, exploring security-focused FinTech concepts, or collaborating with student developer communities on campus.",
+      "I have hands-on experience building scalable web platforms under real-time load using Firebase, MongoDB, and Java-based systems, as well as applying data science and classification modeling with Python, PyTorch, and Scikit-Learn.",
     interests: [
       "Artificial Intelligence & Machine Learning",
-      "Software Development",
-      "Web Development",
-      "Problem Solving",
-      "Exploring Emerging Technologies",
+      "Full-Stack & Backend Development",
+      "Generative & Agentic AI",
+      "FinTech & Security",
+      "Problem Solving (DSA & Competitive Coding)",
     ],
     quickFacts: [
-      { label: "Institution", value: "Cummins College of Engineering for Women, Pune" },
-      { label: "Discipline", value: "Computer Engineering" },
-      { label: "Focus Areas", value: "AI/ML, Full-Stack Web & Security" },
-      { label: "Status", value: "Open to Internships & Collaborations" },
+      { label: "Institution", value: "MKSSS Cummins College of Engineering, Pune" },
+      { label: "Degree", value: "B.Tech Computer Engineering · CGPA 8.4/10" },
+      { label: "Junior College", value: "Vidya Valley Northpoint (12th: 81.5%)" },
+      { label: "Schooling", value: "City International School (10th: 96.6%)" },
     ],
   },
   contact: {
     headline: "Have an idea? Let's build something.",
     subtext:
-      "I'm always open to discussing new projects, internship opportunities, technical collaborations, or simply connecting with fellow builders.",
-    email: "prisha.parikh@example.com", // Replace with actual email
-    github: "https://github.com/your-username", // Replace with actual GitHub URL
-    linkedin: "https://linkedin.com/in/your-username", // Replace with actual LinkedIn URL
-    isPlaceholderContact: true,
+      "I'm always open to discussing software engineering or AI/ML internships, hackathon collaborations, or building impactful products together.",
+    email: "parikhprisha21@gmail.com",
+    phone: "+91 82085 88483",
+    github: "https://github.com/pri-2025",
+    linkedin: "https://linkedin.com/in/prisha-b-parikh",
+    leetcode: "https://leetcode.com/pbp_404",
+    isPlaceholderContact: false,
   },
-  // Place your resume PDF in public/Prisha_Parikh_Resume.pdf and set resumeAvailable to true
+  // Place your resume PDF in public/Prisha_Parikh_Resume.pdf and set available to true
   resume: {
     url: "/Prisha_Parikh_Resume.pdf",
     filename: "Prisha_Parikh_Resume.pdf",
     available: false,
   },
-  footerClosing: "Designed & built with intention — always learning, always shipping.",
+  footerClosing: "Designed & built with intention — Pune, India.",
 };

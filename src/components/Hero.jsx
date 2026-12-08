@@ -6,6 +6,7 @@ import {
   Github,
   Linkedin,
   Mail,
+  Code2,
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
@@ -135,6 +136,17 @@ export default function Hero() {
                 >
                   <Mail className="w-4 h-4" />
                 </a>
+                {profile.contact.leetcode && (
+                  <a
+                    href={profile.contact.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LeetCode profile"
+                    className="p-2.5 rounded-full bg-white border border-[#E7E2DA] text-[#57534E] hover:text-[#6D28D9] hover:border-[#DDD6FE] hover:bg-[#EDE9FE]/50 transition-colors"
+                  >
+                    <Code2 className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </div>
           </motion.div>
