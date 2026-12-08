@@ -17,7 +17,7 @@ export default function Projects() {
   return (
     <section
       id="all-projects"
-      className="py-20 sm:py-24 bg-[#0E0E13] border-b border-[#262635]"
+      className="py-20 sm:py-24 bg-[#0E0E13]/65 border-b border-[#262635]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader

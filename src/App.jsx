@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar";
+import TechnicalNetworkBackground from "./components/TechnicalNetworkBackground";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Timeline from "./components/Timeline";
@@ -11,9 +12,10 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0B0F] text-[#F4F4F5]">
+    <div className="relative min-h-screen flex flex-col bg-[#0B0B0F] text-[#F4F4F5]">
+      <TechnicalNetworkBackground />
       <Navbar />
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <Hero />
         <About />
         <Timeline />
@@ -23,7 +25,9 @@ export default function App() {
         <Experience />
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

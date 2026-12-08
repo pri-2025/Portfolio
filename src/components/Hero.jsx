@@ -40,11 +40,6 @@ export default function Hero() {
       id="hero"
       className="relative pt-14 pb-20 sm:pt-20 sm:pb-28 md:pt-24 md:pb-32 overflow-hidden border-b border-[#262635]"
     >
-      {/* Subtle developer grid background */}
-      <div
-        className="absolute inset-0 bg-dev-grid pointer-events-none"
-        aria-hidden="true"
-      />
       {/* Subtle top-right radial ambient glow (restrained) */}
       <div
         className="absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#7C3AED]/10 blur-[120px] pointer-events-none"
