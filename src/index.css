@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #FAF8F5;
+  --color-cream-dark: #F3EFEA;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-ink-subtle: #78716C;
+  --color-border-warm: #E7E2DA;
+  --color-accent: #6D28D9;
+  --color-accent-hover: #5B21B6;
+  --color-lavender: #EDE9FE;
+  --color-lavender-border: #DDD6FE;
+  --color-lavender-mid: #A78BFA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  /* Subtle editorial focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural dot grid for editorial texture */
+.bg-editorial-grid {
+  background-image: radial-gradient(#D6CFC7 1px, transparent 1px);
+  background-size: 24px 24px;
+}
