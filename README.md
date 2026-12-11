@@ -1,80 +1,76 @@
-# Prisha Parikh — Developer Portfolio
+# Prisha Parikh — Portfolio v2
 
-A modern, developer-focused personal portfolio website built with **React**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
+Premium terminal/cyber portfolio: React 19 + TypeScript + Vite + Tailwind v4,
+GSAP + Framer Motion, Lenis smooth scroll, and a lazy-loaded Three.js particle globe.
 
-## Tech Stack
+## Stack
 
-- **Framework:** React 19 + Vite 6
-- **Styling:** Tailwind CSS v4 (deep blue `#0A1F45` base, `#102F5E` surfaces, `#2079F0` & `#8ADFFF` accents)
-- **Typography:** Space Grotesk, Inter, JetBrains Mono
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
+- **Build:** Vite 6, TypeScript 5, Tailwind CSS v4
+- **Motion:** GSAP + ScrollTrigger, Framer Motion, Lenis
+- **3D:** three.js, @react-three/fiber
+- **Icons:** lucide-react
+- **Fonts:** JetBrains Mono (headings), Inter (body)
+- **Theme:** `#05070a` base, `#39ff88` neon, `#4cc9ff` cyan, `#b388ff` purple
+
+## Commands
+
+```bash
+npm install          # install dependencies
+npm run dev          # dev server at http://localhost:5173/Portfolio/
+npm run typecheck    # TypeScript check
+npm run build        # production build into docs/
+npm run preview      # preview the build
+```
+
+## Deploy to GitHub Pages
+
+`vite.config.ts` sets `base: "/Portfolio/"` and `build.outDir: "docs"`.
+The site is served from the `docs/` folder on `main`.
+
+```bash
+npm run build
+git add docs
+git commit -m "chore: rebuild docs"
+git push origin main
+```
+
+Then set **Settings → Pages → Source: Deploy from a branch → main → /docs**.
+Do not pick `/(root)`: that serves the Vite source `index.html` and stays blank.
+
+The repo URL is `https://pri-2025.github.io/Portfolio/`.
+
+## Content
+
+Content lives in **`src/data/`**:
+
+- `profile.ts` — name, intro, about copy, links, hero stats
+- `projects.ts` — featured and archive projects (add a project here)
+- `timeline.ts` — journey milestones
+- `experience.ts` — roles and community work
+- `skills.ts` — grouped skills
+- `achievements.ts`, `certifications.ts` — awards and credentials
+- `index.ts` — nav sections, palette actions and re-exports
+
+Edit these files; no component changes needed. Set `featured: true` on a project
+to give it a large card, or leave it out to place it in the archive.
+
+## Resume
+
+The resume button points to `/Portfolio/resume.pdf`.
+Put the PDF at **`public/resume.pdf`** so the build copies it into `docs/`.
 
 ## Features
 
-- **Animated Background:** Moving light streaks, circuit rails, pulsing nodes and a scrolling perspective floor grid in blue.
-- **Developer Hero:** Introduction, primary actions (`View Projects`, `Contact Me`, `Resume`), social/coding links (`GitHub`, `LinkedIn`, `LeetCode`, `Email`), and a code editor card.
-- **About & Coding Profiles:** Engineering summary, GitHub contribution graph, LeetCode card, and an education timeline with arrows.
-- **Interactive Journey Timeline:** Chronological milestones (`2024`–`2027`) with year filter tabs.
-- **Featured & Filterable Projects:** Dashboard-inspired featured cards (**TrustLens AI**, **GhostWire**), category-filtered project archive (`All`, `AI / ML`, `Web Development`, `FinTech / Cybersecurity`, `Software Development`, `Other`), and an accessible project details modal.
-- **Skills & Experience:** Categorized tech stack badges (no arbitrary skill bars) and leadership/hackathon/certification cards.
-- **Configurable Data Layer:** All content lives in `src/data/` so projects, milestones, skills, and links can be updated without modifying UI components.
-
-## Project Structure
-
-```text
-src/
-├── components/
-│   ├── About.jsx
-│   ├── Contact.jsx
-│   ├── Experience.jsx
-│   ├── FeaturedProjects.jsx
-│   ├── Footer.jsx
-│   ├── Hero.jsx
-│   ├── Navbar.jsx
-│   ├── ProjectModal.jsx
-│   ├── Projects.jsx
-│   ├── SectionHeader.jsx
-│   ├── Skills.jsx
-│   └── Timeline.jsx
-├── data/
-│   ├── experience.js
-│   ├── profile.js
-│   ├── projects.js
-│   ├── skills.js
-│   └── timeline.js
-├── App.jsx
-├── index.css
-└── main.jsx
-```
-
-## Getting Started
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-```
-
-## Deployment (GitHub Pages)
-
-The site is published from the `docs/` folder on the `main` branch.
-
-```bash
-npm run build:pages
-```
-
-This writes a production build to `docs/`. Commit that folder, then set **Settings → Pages → Source: Deploy from a branch → main → /docs**. Do not pick `/(root)`: the root `index.html` is the Vite source file and will show a blank page.
-
-`base: "./"` in `vite.config.js` keeps asset paths relative, so the site works at `https://<user>.github.io/<repo>/`.
-
-## Customization
-
-- Update personal info, links, and resume settings in `src/data/profile.js`.
-- To enable the Resume download button, place your PDF at `public/Prisha_Parikh_Resume.pdf` and set `resume.available` to `true` in `src/data/profile.js`.
-- Add or edit projects in `src/data/projects.js` and timeline milestones in `src/data/timeline.js`.
+- Boot sequence loader with skip
+- Hero with lazy 3D particle globe, glitch name, typing roles (3D off on mobile)
+- Custom cursor with trailing ring (desktop only)
+- Interactive terminal: `help`, `about`, `projects`, `skills`, `contact`, `resume`,
+  `clear`, plus `whoami`, `socials`, tab completion and ↑ history
+- ⌘K / Ctrl+K command palette
+- Featured project cards and a compact project archive, with GitHub and live links
+- Scroll-driven journey timeline with category labels (GSAP ScrollTrigger)
+- Grouped skills with no proficiency scores
+- Experience and achievements sections with their own layouts
+- Terminal-style contact form (opens the mail client)
+- Konami code easter egg
+- Respects `prefers-reduced-motion`; heavy 3D is desktop-only
