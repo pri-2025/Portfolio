@@ -39,7 +39,7 @@ const nodes = [
 export default function TechnicalNetworkBackground() {
   return (
     <div
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#030B1C]"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0A1F45]"
       aria-hidden="true"
     >
       {/* Deep blue sky with central glow */}

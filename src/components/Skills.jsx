@@ -21,7 +21,7 @@ const categoryIcons = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 sm:py-24 border-b border-[#123B66]">
+    <section id="skills" className="py-20 sm:py-24 border-b border-[#235C9E]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
           index="05"
@@ -40,18 +40,18 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
-                className="rounded-lg bg-[#071A35] border border-[#123B66] p-5 sm:p-6 hover:border-[#1D6FF2]/60 transition-colors"
+                className="rounded-lg bg-[#102F5E] border border-[#235C9E] p-5 sm:p-6 hover:border-[#2079F0]/60 transition-colors"
               >
                 <div className="flex items-center gap-3 mb-2.5">
-                  <div className="w-8 h-8 rounded-md bg-[#1D6FF2]/15 border border-[#1D6FF2]/30 text-[#7DD3FC] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-md bg-[#2079F0]/15 border border-[#2079F0]/30 text-[#8ADFFF] flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-semibold text-[#EAF6FF]">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#F7FBFF]">
                     {category.title}
                   </h3>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#9CC3E8] mb-4 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#C0DDF8] mb-4 leading-relaxed">
                   {category.description}
                 </p>
 
@@ -59,7 +59,7 @@ export default function Skills() {
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="font-mono text-xs px-2.5 py-1 rounded bg-[#030B1C] border border-[#123B66] text-[#D6E9FB] hover:border-[#1D6FF2]/60 hover:text-[#7DD3FC] transition-colors"
+                      className="font-mono text-xs px-2.5 py-1 rounded bg-[#0A1F45] border border-[#235C9E] text-[#E1F1FF] hover:border-[#2079F0]/60 hover:text-[#8ADFFF] transition-colors"
                     >
                       {skill}
                     </span>

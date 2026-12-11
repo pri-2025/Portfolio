@@ -14,7 +14,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-24 bg-[#05122B]/65 border-b border-[#123B66]"
+      className="py-20 sm:py-24 bg-[#0D2750]/65 border-b border-[#235C9E]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
@@ -34,45 +34,45 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="flex flex-col rounded-lg bg-[#071A35] border border-[#123B66] p-6 hover:border-[#1D6FF2]/60 transition-colors"
+                className="flex flex-col rounded-lg bg-[#102F5E] border border-[#235C9E] p-6 hover:border-[#2079F0]/60 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3 mb-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-md bg-[#1D6FF2]/15 border border-[#1D6FF2]/30 text-[#7DD3FC] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-md bg-[#2079F0]/15 border border-[#2079F0]/30 text-[#8ADFFF] flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#4CC9FF]">
                         {item.type}
                       </span>
-                      <h3 className="text-lg font-semibold text-[#EAF6FF] leading-snug">
+                      <h3 className="text-lg font-semibold text-[#F7FBFF] leading-snug">
                         {item.role}
                       </h3>
                     </div>
                   </div>
 
-                  <span className="font-mono text-xs text-[#6B93BE] shrink-0">
+                  <span className="font-mono text-xs text-[#8DB6DD] shrink-0">
                     {item.period}
                   </span>
                 </div>
 
-                <p className="font-mono text-xs text-[#7DD3FC] mb-2.5">
+                <p className="font-mono text-xs text-[#8ADFFF] mb-2.5">
                   {item.organization}
                 </p>
 
-                <p className="text-sm text-[#9CC3E8] leading-relaxed mb-4">
+                <p className="text-sm text-[#C0DDF8] leading-relaxed mb-4">
                   {item.description}
                 </p>
 
                 {item.highlights && item.highlights.length > 0 && (
-                  <ul className="mt-auto pt-4 border-t border-[#123B66] space-y-2">
+                  <ul className="mt-auto pt-4 border-t border-[#235C9E] space-y-2">
                     {item.highlights.map((highlight, hIdx) => (
                       <li
                         key={hIdx}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-[#9CC3E8]"
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#C0DDF8]"
                       >
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] mt-1.5 shrink-0"
+                          className="w-1.5 h-1.5 rounded-full bg-[#4CC9FF] mt-1.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{highlight}</span>
@@ -89,7 +89,7 @@ export default function Experience() {
                           href={credential.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-start gap-1.5 font-mono text-[11px] text-[#7DD3FC] hover:text-[#EAF6FF] transition-colors"
+                          className="inline-flex items-start gap-1.5 font-mono text-[11px] text-[#8ADFFF] hover:text-[#F7FBFF] transition-colors"
                         >
                           <BadgeCheck
                             className="w-3.5 h-3.5 shrink-0 mt-px"

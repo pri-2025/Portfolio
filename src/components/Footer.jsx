@@ -14,18 +14,18 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#030B1C] border-t border-[#123B66] py-10">
+    <footer className="bg-[#0A1F45] border-t border-[#235C9E] py-10">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-7 border-b border-[#123B66]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-7 border-b border-[#235C9E]">
           <div>
             <a
               href="#hero"
-              className="font-mono text-base font-semibold text-[#EAF6FF] hover:text-[#7DD3FC] transition-colors"
+              className="font-mono text-base font-semibold text-[#F7FBFF] hover:text-[#8ADFFF] transition-colors"
             >
               {profile.name}
-              <span className="text-[#1D6FF2]">.dev</span>
+              <span className="text-[#2079F0]">.dev</span>
             </a>
-            <p className="mt-1 text-xs sm:text-sm text-[#6B93BE]">
+            <p className="mt-1 text-xs sm:text-sm text-[#8DB6DD]">
               {profile.footerClosing}
             </p>
           </div>
@@ -36,7 +36,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-xs sm:text-sm text-[#9CC3E8] hover:text-[#7DD3FC] transition-colors"
+                    className="text-xs sm:text-sm text-[#C0DDF8] hover:text-[#8ADFFF] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -47,7 +47,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-mono text-xs text-[#6B93BE]">
+          <p className="font-mono text-xs text-[#8DB6DD]">
             © {currentYear} {profile.name}
           </p>
 
@@ -57,7 +57,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="p-2 rounded-md text-[#9CC3E8] hover:text-[#7DD3FC] hover:bg-[#071A35] transition-colors"
+              className="p-2 rounded-md text-[#C0DDF8] hover:text-[#8ADFFF] hover:bg-[#102F5E] transition-colors"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -66,7 +66,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="p-2 rounded-md text-[#9CC3E8] hover:text-[#7DD3FC] hover:bg-[#071A35] transition-colors"
+              className="p-2 rounded-md text-[#C0DDF8] hover:text-[#8ADFFF] hover:bg-[#102F5E] transition-colors"
             >
               <Linkedin className="w-4 h-4" />
             </a>
@@ -76,7 +76,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LeetCode"
-                className="p-2 rounded-md text-[#9CC3E8] hover:text-[#7DD3FC] hover:bg-[#071A35] transition-colors"
+                className="p-2 rounded-md text-[#C0DDF8] hover:text-[#8ADFFF] hover:bg-[#102F5E] transition-colors"
               >
                 <Code2 className="w-4 h-4" />
               </a>
@@ -84,7 +84,7 @@ export default function Footer() {
             <a
               href={`mailto:${profile.contact.email}`}
               aria-label="Email"
-              className="p-2 rounded-md text-[#9CC3E8] hover:text-[#7DD3FC] hover:bg-[#071A35] transition-colors"
+              className="p-2 rounded-md text-[#C0DDF8] hover:text-[#8ADFFF] hover:bg-[#102F5E] transition-colors"
             >
               <Mail className="w-4 h-4" />
             </a>
