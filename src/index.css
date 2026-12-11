@@ -5,17 +5,17 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-bg-base: #0B0B0F;
-  --color-bg-surface: #13131A;
-  --color-bg-elevated: #1A1A24;
-  --color-border-subtle: #262635;
-  --color-border-violet: #4C1D95;
-  --color-text-primary: #F4F4F5;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #71717A;
-  --color-accent: #7C3AED;
-  --color-accent-bright: #8B5CF6;
-  --color-lavender: #C4B5FD;
+  --color-bg-base: #030B1C;
+  --color-bg-surface: #071A35;
+  --color-bg-elevated: #0C2647;
+  --color-border-subtle: #123B66;
+  --color-border-violet: #0C3A72;
+  --color-text-primary: #EAF6FF;
+  --color-text-secondary: #9CC3E8;
+  --color-text-muted: #6B93BE;
+  --color-accent: #1D6FF2;
+  --color-accent-bright: #38BDF8;
+  --color-lavender: #7DD3FC;
 }
 
 @layer base {
@@ -40,95 +40,214 @@
     outline: 2px solid var(--color-accent-bright);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: rgba(29, 111, 242, 0.35);
+    color: #EAF6FF;
+  }
 }
 
 /* Subtle developer technical grid */
 .bg-dev-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 /* Subtle dot matrix for project previews */
 .bg-dev-dots {
-  background-image: radial-gradient(rgba(196, 181, 253, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(125, 211, 252, 0.16) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-/* Technical network background animations */
-@keyframes network-node-pulse {
-  0%, 100% {
-    opacity: 0.28;
-    transform: scale(1);
+/* ---------------- Animated cyber-tunnel background ---------------- */
+
+.cyber-sky {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 62%, rgba(56, 189, 248, 0.28), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 50% 58%, rgba(29, 111, 242, 0.35), transparent 70%),
+    linear-gradient(180deg, #020817 0%, #04122B 45%, #061A3A 70%, #020A1A 100%);
+}
+
+.cyber-shaft {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0) 0%,
+    rgba(56, 189, 248, 0.12) 35%,
+    rgba(125, 211, 252, 0.22) 78%,
+    rgba(186, 230, 253, 0) 100%
+  );
+  filter: blur(18px);
+  animation: cyber-shaft-breathe 9s ease-in-out infinite;
+}
+
+.cyber-rails {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 70px,
+      rgba(56, 189, 248, 0.16) 70px 71px,
+      transparent 71px 140px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 210px,
+      rgba(29, 111, 242, 0.22) 210px 212px,
+      transparent 212px 420px
+    );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.25) 52%,
+    transparent 74%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.25) 52%,
+    transparent 74%
+  );
+  animation: cyber-rails-glow 11s ease-in-out infinite;
+}
+
+.cyber-floor {
+  perspective: 420px;
+  perspective-origin: 50% 0%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
+}
+
+.cyber-floor-grid {
+  position: absolute;
+  inset: -60% -60% 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.5) 1px, transparent 1px);
+  background-size: 84px 84px;
+  transform: rotateX(76deg);
+  transform-origin: bottom center;
+  animation: cyber-floor-scroll 5s linear infinite;
+}
+
+.cyber-horizon {
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 100%,
+    rgba(125, 211, 252, 0.5),
+    rgba(29, 111, 242, 0.28) 45%,
+    transparent 72%
+  );
+  filter: blur(6px);
+  animation: cyber-horizon-pulse 7s ease-in-out infinite;
+}
+
+.cyber-vignette {
+  background:
+    linear-gradient(180deg, rgba(2, 8, 23, 0.82) 0%, rgba(2, 8, 23, 0.35) 30%, rgba(2, 8, 23, 0.2) 60%, rgba(2, 8, 23, 0.72) 100%),
+    radial-gradient(ellipse 75% 65% at 50% 50%, transparent 40%, rgba(2, 8, 23, 0.6) 100%);
+}
+
+.cyber-streak {
+  position: absolute;
+  top: -12vh;
+  width: 1px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(125, 211, 252, 0) 0%,
+    rgba(125, 211, 252, 0.85) 45%,
+    rgba(56, 189, 248, 0.15) 100%
+  );
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+  animation-name: cyber-streak-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.cyber-node {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #BAE6FD;
+  box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.75);
+  animation: cyber-node-pulse 6s ease-in-out infinite;
+}
+
+@keyframes cyber-floor-scroll {
+  from {
+    background-position: 0 0, 0 0;
   }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.25);
+  to {
+    background-position: 0 84px, 0 84px;
   }
 }
 
-@keyframes network-cluster-pulse {
-  0%, 70%, 100% {
-    opacity: 0.22;
+@keyframes cyber-streak-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
   }
-  85% {
+  8% {
     opacity: 0.9;
   }
-}
-
-@keyframes network-trace-travel {
-  0% {
-    stroke-dashoffset: 320;
-    opacity: 0;
+  75% {
+    opacity: 0.6;
   }
-  15% {
-    opacity: 0.55;
-  }
-  55% {
-    opacity: 0.45;
-  }
-  80%, 100% {
-    stroke-dashoffset: -320;
+  100% {
+    transform: translate3d(0, 125vh, 0);
     opacity: 0;
   }
 }
 
-@keyframes network-ambient-drift {
+@keyframes cyber-node-pulse {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+    transform: scale(0.85);
   }
   50% {
-    transform: translate3d(28px, -18px, 0) scale(1.06);
+    opacity: 1;
+    transform: scale(1.35);
   }
 }
 
-.network-node {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: network-node-pulse 8s ease-in-out infinite;
+@keyframes cyber-horizon-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
-.network-cluster-node {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: network-cluster-pulse 15s ease-in-out infinite;
+@keyframes cyber-shaft-breathe {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleX(0.9);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.08);
+  }
 }
 
-.network-trace-glow {
-  stroke-dasharray: 90 260;
-  animation: network-trace-travel 13s ease-in-out infinite;
-}
-
-.network-ambient {
-  animation: network-ambient-drift 32s ease-in-out infinite;
+@keyframes cyber-rails-glow {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .network-node,
-  .network-cluster-node,
-  .network-trace-glow,
-  .network-ambient {
+  .cyber-shaft,
+  .cyber-rails,
+  .cyber-floor-grid,
+  .cyber-horizon,
+  .cyber-streak,
+  .cyber-node {
     animation: none !important;
   }
 }

@@ -67,8 +67,8 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? "bg-[#0B0B0F]/90 backdrop-blur-md border-b border-[#262635]"
-          : "bg-[#0B0B0F]/70 border-b border-transparent"
+          ? "bg-[#030B1C]/90 backdrop-blur-md border-b border-[#123B66]"
+          : "bg-[#030B1C]/70 border-b border-transparent"
       }`}
     >
       <nav
@@ -81,14 +81,14 @@ export default function Navbar() {
             e.preventDefault();
             handleNavClick("hero");
           }}
-          className="group flex items-center gap-2.5 text-[#F4F4F5] focus-visible:rounded-md"
+          className="group flex items-center gap-2.5 text-[#EAF6FF] focus-visible:rounded-md"
         >
-          <span className="w-8 h-8 rounded-md bg-[#13131A] border border-[#262635] group-hover:border-[#7C3AED] flex items-center justify-center text-[#C4B5FD] transition-colors">
+          <span className="w-8 h-8 rounded-md bg-[#071A35] border border-[#123B66] group-hover:border-[#1D6FF2] flex items-center justify-center text-[#7DD3FC] transition-colors">
             <Terminal className="w-4 h-4" aria-hidden="true" />
           </span>
           <span className="font-mono text-sm font-medium tracking-tight">
-            <span className="text-[#F4F4F5]">{profile.name}</span>
-            <span className="text-[#7C3AED]">.dev</span>
+            <span className="text-[#EAF6FF]">{profile.name}</span>
+            <span className="text-[#1D6FF2]">.dev</span>
           </span>
         </a>
 
@@ -107,8 +107,8 @@ export default function Navbar() {
                   aria-current={isActive ? "page" : undefined}
                   className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[#7C3AED]/15 text-[#C4B5FD] border border-[#7C3AED]/30"
-                      : "text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-[#13131A] border border-transparent"
+                      ? "bg-[#1D6FF2]/15 text-[#7DD3FC] border border-[#1D6FF2]/30"
+                      : "text-[#9CC3E8] hover:text-[#EAF6FF] hover:bg-[#071A35] border border-transparent"
                   }`}
                 >
                   {item.label}
@@ -125,7 +125,7 @@ export default function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="md:hidden p-2 rounded-md text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-[#13131A] border border-[#262635] transition-colors"
+          className="md:hidden p-2 rounded-md text-[#9CC3E8] hover:text-[#EAF6FF] hover:bg-[#071A35] border border-[#123B66] transition-colors"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -135,7 +135,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden bg-[#0B0B0F] border-b border-[#262635] px-5 pb-5 pt-2"
+          className="md:hidden bg-[#030B1C] border-b border-[#123B66] px-5 pb-5 pt-2"
         >
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => {
@@ -150,8 +150,8 @@ export default function Navbar() {
                     }}
                     className={`block px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-[#7C3AED]/15 text-[#C4B5FD] border border-[#7C3AED]/30"
-                        : "text-[#A1A1AA] hover:bg-[#13131A] hover:text-[#F4F4F5]"
+                        ? "bg-[#1D6FF2]/15 text-[#7DD3FC] border border-[#1D6FF2]/30"
+                        : "text-[#9CC3E8] hover:bg-[#071A35] hover:text-[#EAF6FF]"
                     }`}
                   >
                     {item.label}

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, Users, Trophy, Sparkles } from "lucide-react";
+import { Award, Users, Trophy, Sparkles, BadgeCheck } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { experiences } from "../data/experience";
 
@@ -14,7 +14,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-24 bg-[#0E0E13]/65 border-b border-[#262635]"
+      className="py-20 sm:py-24 bg-[#05122B]/65 border-b border-[#123B66]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
@@ -34,48 +34,74 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="flex flex-col rounded-lg bg-[#13131A] border border-[#262635] p-6 hover:border-[#7C3AED]/60 transition-colors"
+                className="flex flex-col rounded-lg bg-[#071A35] border border-[#123B66] p-6 hover:border-[#1D6FF2]/60 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3 mb-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-md bg-[#7C3AED]/15 border border-[#7C3AED]/30 text-[#C4B5FD] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-md bg-[#1D6FF2]/15 border border-[#1D6FF2]/30 text-[#7DD3FC] flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#8B5CF6]">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
                         {item.type}
                       </span>
-                      <h3 className="text-lg font-semibold text-[#F4F4F5] leading-snug">
+                      <h3 className="text-lg font-semibold text-[#EAF6FF] leading-snug">
                         {item.role}
                       </h3>
                     </div>
                   </div>
 
-                  <span className="font-mono text-xs text-[#71717A] shrink-0">
+                  <span className="font-mono text-xs text-[#6B93BE] shrink-0">
                     {item.period}
                   </span>
                 </div>
 
-                <p className="font-mono text-xs text-[#C4B5FD] mb-2.5">
+                <p className="font-mono text-xs text-[#7DD3FC] mb-2.5">
                   {item.organization}
                 </p>
 
-                <p className="text-sm text-[#A1A1AA] leading-relaxed mb-4">
+                <p className="text-sm text-[#9CC3E8] leading-relaxed mb-4">
                   {item.description}
                 </p>
 
                 {item.highlights && item.highlights.length > 0 && (
-                  <ul className="mt-auto pt-4 border-t border-[#262635] space-y-2">
+                  <ul className="mt-auto pt-4 border-t border-[#123B66] space-y-2">
                     {item.highlights.map((highlight, hIdx) => (
                       <li
                         key={hIdx}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-[#A1A1AA]"
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#9CC3E8]"
                       >
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0"
+                          className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] mt-1.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {item.credentials && item.credentials.length > 0 && (
+                  <ul className="pt-3 space-y-1.5">
+                    {item.credentials.map((credential) => (
+                      <li key={credential.name}>
+                        <a
+                          href={credential.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-start gap-1.5 font-mono text-[11px] text-[#7DD3FC] hover:text-[#EAF6FF] transition-colors"
+                        >
+                          <BadgeCheck
+                            className="w-3.5 h-3.5 shrink-0 mt-px"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {credential.name} · {credential.issuer} · {credential.date}
+                            {credential.credentialId
+                              ? ` · ID ${credential.credentialId}`
+                              : ""}
+                          </span>
+                        </a>
                       </li>
                     ))}
                   </ul>

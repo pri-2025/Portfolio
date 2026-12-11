@@ -22,7 +22,8 @@ export const experiences = [
       "Architecting and building web platforms, event scoring systems, and internal tools for the student chapter.",
     highlights: [
       "Built Anvay: BlockCity's real-time scoring platform used by 120+ participants.",
-      "Contributed to the official MLSC CCEW chapter website.",
+      "Handled 51K Firebase reads in under 5 minutes by moving the database to MongoDB mid-event with zero downtime.",
+      "Built and maintain the official MLSC CCEW chapter website.",
     ],
   },
   {
@@ -49,7 +50,22 @@ export const experiences = [
     highlights: [
       "Top 800 of ~31,000 participants at the Meta PyTorch OpenEnv Hackathon (2026).",
       "Qualys Scholarship Recipient (2024 & 2025) and Finalist at Dhairya '26 Parliamentary Debate.",
-      "Certifications: ML & Data Science (Zero to Mastery Academy), Core Java (Internshala, May 2025), Microsoft Azure Fundamentals (Nov 2024).",
+      "Certifications: Core Java (Internshala, May 2025), Concepts of Cloud Computing (Microsoft, Nov 2024), ML & Data Science (Zero to Mastery Academy).",
+    ],
+    credentials: [
+      {
+        name: "Concepts of Cloud Computing",
+        issuer: "Microsoft",
+        date: "Nov 2024",
+        url: "https://learn.microsoft.com/api/achievements/share/en-us/PrishaParikh-8552/J9WN7NRT?sharingId=3AC8C3D68B2D2513",
+      },
+      {
+        name: "Core Java",
+        issuer: "Internshala",
+        date: "May 2025",
+        url: "https://trainings.internshala.com/verify_certificate",
+        credentialId: "dohv9jf309q",
+      },
     ],
   },
 ];

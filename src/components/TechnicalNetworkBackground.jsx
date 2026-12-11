@@ -1,253 +1,98 @@
-import { useEffect, useState } from "react";
+// Animated cyber-tunnel background: vertical light rails, a glowing
+// perspective floor grid, drifting light streaks and pulsing nodes.
 
-// Structured circuit-inspired paths (orthogonal + 45-degree chamfered traces)
-const primaryTraces = [
-  {
-    id: "trace-top-left",
-    d: "M 0 130 H 190 L 240 180 H 430 L 470 140 H 620",
-    mobile: true,
-  },
-  {
-    id: "trace-left-branch",
-    d: "M 240 180 V 330 L 290 380 H 460",
-    mobile: true,
-  },
-  {
-    id: "trace-mid-bus",
-    d: "M 140 520 H 340 L 390 470 H 640 L 690 520 H 920",
-    mobile: true,
-  },
-  {
-    id: "trace-top-right",
-    d: "M 860 90 H 1040 L 1090 140 H 1280 L 1330 190 H 1440",
-    mobile: true,
-  },
-  {
-    id: "trace-right-branch",
-    d: "M 1090 140 V 290 L 1030 350 H 850",
-    mobile: false,
-  },
-  {
-    id: "trace-lower-right",
-    d: "M 920 520 L 980 580 H 1190 L 1240 630 H 1440",
-    mobile: true,
-  },
-  {
-    id: "trace-lower-left",
-    d: "M 0 710 H 210 L 260 660 H 510 L 560 710 H 780",
-    mobile: false,
-  },
-  {
-    id: "trace-vertical-link-a",
-    d: "M 470 140 V 280 L 510 320 V 470",
-    mobile: false,
-  },
-  {
-    id: "trace-vertical-link-b",
-    d: "M 1190 580 V 740 L 1140 790 H 940",
-    mobile: false,
-  },
+const streaks = [
+  { left: 4, delay: -1.5, duration: 9, height: 90, opacity: 0.45 },
+  { left: 9, delay: -6.2, duration: 12, height: 140, opacity: 0.7 },
+  { left: 14, delay: -3.4, duration: 10, height: 70, opacity: 0.4 },
+  { left: 19, delay: -8.1, duration: 14, height: 180, opacity: 0.75 },
+  { left: 24, delay: -0.8, duration: 8.5, height: 60, opacity: 0.35 },
+  { left: 29, delay: -5.5, duration: 11, height: 120, opacity: 0.6 },
+  { left: 34, delay: -2.2, duration: 9.5, height: 80, opacity: 0.45 },
+  { left: 39, delay: -7.4, duration: 13, height: 160, opacity: 0.7 },
+  { left: 44, delay: -4.1, duration: 10.5, height: 100, opacity: 0.5 },
+  { left: 48, delay: -9.2, duration: 15, height: 210, opacity: 0.8 },
+  { left: 52, delay: -1.1, duration: 8, height: 70, opacity: 0.4 },
+  { left: 56, delay: -6.8, duration: 12.5, height: 150, opacity: 0.65 },
+  { left: 61, delay: -3.7, duration: 9.8, height: 90, opacity: 0.45 },
+  { left: 66, delay: -8.6, duration: 14, height: 170, opacity: 0.7 },
+  { left: 71, delay: -2.6, duration: 10, height: 75, opacity: 0.4 },
+  { left: 76, delay: -5.9, duration: 11.5, height: 130, opacity: 0.6 },
+  { left: 81, delay: -1.9, duration: 9, height: 85, opacity: 0.45 },
+  { left: 86, delay: -7.8, duration: 13.5, height: 190, opacity: 0.75 },
+  { left: 91, delay: -4.6, duration: 10.5, height: 110, opacity: 0.55 },
+  { left: 96, delay: -9.6, duration: 15, height: 200, opacity: 0.7 },
 ];
 
-// Selected paths that receive traveling light particles (some traces stay inactive)
-const dataFlows = [
-  { pathId: "trace-top-left", dur: "11s", begin: "0s", mobile: true },
-  { pathId: "trace-top-right", dur: "13s", begin: "2.5s", mobile: true },
-  { pathId: "trace-mid-bus", dur: "15s", begin: "4s", mobile: true },
-  { pathId: "trace-right-branch", dur: "10s", begin: "1.5s", mobile: false },
-  { pathId: "trace-lower-right", dur: "12s", begin: "6s", mobile: true },
-];
-
-// Selected paths with gradual traveling illumination
-const glowingTraces = [
-  { d: "M 0 130 H 190 L 240 180 H 430 L 470 140 H 620", delay: "0s", mobile: true },
-  { d: "M 920 520 L 980 580 H 1190 L 1240 630 H 1440", delay: "4.5s", mobile: true },
-  { d: "M 1090 140 V 290 L 1030 350 H 850", delay: "8s", mobile: false },
-];
-
-// Junction nodes positioned directly on trace vertices
 const nodes = [
-  { cx: 190, cy: 130, r: 2.5, delay: "0s", dur: "7s", ring: false, mobile: true },
-  { cx: 240, cy: 180, r: 3.2, delay: "1.4s", dur: "9s", ring: true, mobile: true },
-  { cx: 470, cy: 140, r: 3.0, delay: "3.1s", dur: "8s", ring: true, mobile: true },
-  { cx: 620, cy: 140, r: 2.4, delay: "0.8s", dur: "10s", ring: false, mobile: true },
-  { cx: 290, cy: 380, r: 2.6, delay: "2.2s", dur: "8.5s", ring: false, mobile: true },
-  { cx: 390, cy: 470, r: 3.0, delay: "4.0s", dur: "9.5s", ring: true, mobile: true },
-  { cx: 640, cy: 470, r: 2.5, delay: "1.9s", dur: "7.5s", ring: false, mobile: false },
-  { cx: 920, cy: 520, r: 3.2, delay: "0.5s", dur: "10.5s", ring: true, mobile: true },
-  { cx: 1090, cy: 140, r: 3.2, delay: "2.8s", dur: "8.5s", ring: true, mobile: true },
-  { cx: 1280, cy: 140, r: 2.4, delay: "5.2s", dur: "9s", ring: false, mobile: true },
-  { cx: 1030, cy: 350, r: 2.6, delay: "3.6s", dur: "7.5s", ring: false, mobile: false },
-  { cx: 850, cy: 350, r: 2.4, delay: "1.1s", dur: "11s", ring: false, mobile: false },
-  { cx: 1190, cy: 580, r: 3.0, delay: "2.0s", dur: "8.5s", ring: true, mobile: true },
-  { cx: 260, cy: 660, r: 2.5, delay: "4.4s", dur: "9.5s", ring: false, mobile: false },
-  { cx: 560, cy: 710, r: 2.8, delay: "1.7s", dur: "8s", ring: true, mobile: false },
-  { cx: 1140, cy: 790, r: 2.5, delay: "3.3s", dur: "10s", ring: false, mobile: false },
-];
-
-// Connected cluster that illuminates together periodically
-const clusterNodes = [
-  { cx: 430, cy: 180 },
-  { cx: 470, cy: 140 },
-  { cx: 510, cy: 320 },
-  { cx: 510, cy: 470 },
+  { left: 12, top: 18, delay: 0 },
+  { left: 27, top: 34, delay: 1.3 },
+  { left: 38, top: 12, delay: 2.6 },
+  { left: 47, top: 44, delay: 0.7 },
+  { left: 53, top: 22, delay: 3.4 },
+  { left: 64, top: 38, delay: 1.9 },
+  { left: 73, top: 15, delay: 4.2 },
+  { left: 84, top: 30, delay: 2.2 },
+  { left: 91, top: 47, delay: 5.1 },
 ];
 
 export default function TechnicalNetworkBackground() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
-    const handler = (e) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener("change", handler);
-    return () => mediaQuery.removeEventListener("change", handler);
-  }, []);
-
   return (
     <div
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#030B1C]"
       aria-hidden="true"
     >
-      {/* Faint technical grid underneath */}
-      <div className="absolute inset-0 bg-dev-grid opacity-70" />
+      {/* Deep blue sky with central glow */}
+      <div className="absolute inset-0 cyber-sky" />
 
-      {/* Very slow-moving purple ambient glows */}
-      <div
-        className="network-ambient absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-[#7C3AED]/[0.06] blur-[140px]"
-      />
-      <div
-        className="network-ambient absolute bottom-[-140px] right-[-80px] w-[560px] h-[560px] rounded-full bg-[#8B5CF6]/[0.05] blur-[150px]"
-        style={{ animationDelay: "-14s" }}
-      />
+      {/* Central vertical light shaft */}
+      <div className="cyber-shaft absolute left-1/2 top-0 h-[72%] w-[38%] -translate-x-1/2" />
 
-      {/* Circuit-inspired SVG Network */}
-      <svg
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full"
-      >
-        <defs>
-          <radialGradient id="particle-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#DDD6FE" stopOpacity="0.95" />
-            <stop offset="45%" stopColor="#8B5CF6" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#7C3AED" stopOpacity="0" />
-          </radialGradient>
-        </defs>
+      {/* Vertical circuit rails */}
+      <div className="cyber-rails absolute inset-0 opacity-80" />
 
-        {/* Base interconnected circuit lines */}
-        <g fill="none" stroke="#8B5CF6" strokeWidth="1" strokeOpacity="0.13">
-          {primaryTraces.map((trace) => (
-            <path
-              key={trace.id}
-              id={trace.id}
-              d={trace.d}
-              className={trace.mobile ? undefined : "hidden md:block"}
-            />
-          ))}
-        </g>
-
-        {/* Gradual traveling line illumination */}
-        <g fill="none" stroke="#C4B5FD" strokeWidth="1.25">
-          {glowingTraces.map((trace, idx) => (
-            <path
-              key={idx}
-              d={trace.d}
-              className={`network-trace-glow ${trace.mobile ? "" : "hidden md:block"}`}
-              style={{ animationDelay: trace.delay }}
-            />
-          ))}
-        </g>
-
-        {/* Occasional illuminated connected cluster */}
-        <g className="hidden md:block">
-          <path
-            d="M 430 180 L 470 140 V 280 L 510 320 V 470"
-            fill="none"
-            stroke="#C4B5FD"
-            strokeWidth="1.2"
-            className="network-cluster-node"
+      {/* Falling light streaks */}
+      <div className="absolute inset-0">
+        {streaks.map((streak) => (
+          <span
+            key={`${streak.left}-${streak.duration}`}
+            className="cyber-streak"
+            style={{
+              left: `${streak.left}%`,
+              height: `${streak.height}px`,
+              opacity: streak.opacity,
+              animationDelay: `${streak.delay}s`,
+              animationDuration: `${streak.duration}s`,
+            }}
           />
-          {clusterNodes.map((node, idx) => (
-            <circle
-              key={idx}
-              cx={node.cx}
-              cy={node.cy}
-              r="3.2"
-              fill="#C4B5FD"
-              className="network-cluster-node"
-            />
-          ))}
-        </g>
+        ))}
+      </div>
 
-        {/* Junction nodes with staggered pulsing */}
-        <g>
-          {nodes.map((node, idx) => (
-            <g
-              key={idx}
-              className={node.mobile ? undefined : "hidden md:block"}
-            >
-              {node.ring && (
-                <circle
-                  cx={node.cx}
-                  cy={node.cy}
-                  r={node.r + 3.5}
-                  fill="none"
-                  stroke="#7C3AED"
-                  strokeWidth="0.9"
-                  className="network-node"
-                  style={{
-                    animationDelay: node.delay,
-                    animationDuration: node.dur,
-                  }}
-                />
-              )}
-              <circle
-                cx={node.cx}
-                cy={node.cy}
-                r={node.r}
-                fill="#C4B5FD"
-                className="network-node"
-                style={{
-                  animationDelay: node.delay,
-                  animationDuration: node.dur,
-                }}
-              />
-            </g>
-          ))}
-        </g>
+      {/* Pulsing circuit nodes */}
+      <div className="absolute inset-0">
+        {nodes.map((node) => (
+          <span
+            key={`${node.left}-${node.top}`}
+            className="cyber-node"
+            style={{
+              left: `${node.left}%`,
+              top: `${node.top}%`,
+              animationDelay: `${node.delay}s`,
+            }}
+          />
+        ))}
+      </div>
 
-        {/* Data-flow light particles traveling along selected paths */}
-        {!prefersReducedMotion && (
-          <g>
-            {dataFlows.map((flow, idx) => (
-              <g
-                key={idx}
-                className={flow.mobile ? undefined : "hidden md:block"}
-              >
-                <circle r="5" fill="url(#particle-glow)" opacity="0.85">
-                  <animateMotion
-                    dur={flow.dur}
-                    begin={flow.begin}
-                    repeatCount="indefinite"
-                  >
-                    <mpath href={`#${flow.pathId}`} />
-                  </animateMotion>
-                </circle>
-                <circle r="1.6" fill="#F4F4F5" opacity="0.9">
-                  <animateMotion
-                    dur={flow.dur}
-                    begin={flow.begin}
-                    repeatCount="indefinite"
-                  >
-                    <mpath href={`#${flow.pathId}`} />
-                  </animateMotion>
-                </circle>
-              </g>
-            ))}
-          </g>
-        )}
-      </svg>
+      {/* Glowing horizon line */}
+      <div className="cyber-horizon absolute inset-x-0 bottom-[44%] h-40" />
+
+      {/* Perspective floor grid */}
+      <div className="cyber-floor absolute inset-x-0 bottom-0 h-[52%] overflow-hidden">
+        <div className="cyber-floor-grid" />
+      </div>
+
+      {/* Dark vignette keeps the text readable */}
+      <div className="absolute inset-0 cyber-vignette" />
     </div>
   );
 }

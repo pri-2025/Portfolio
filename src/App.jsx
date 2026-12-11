@@ -12,7 +12,7 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#0B0B0F] text-[#F4F4F5]">
+    <div className="relative min-h-screen flex flex-col bg-[#030B1C] text-[#EAF6FF]">
       <TechnicalNetworkBackground />
       <Navbar />
       <main className="relative z-10 flex-1">

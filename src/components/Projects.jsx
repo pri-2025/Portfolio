@@ -17,7 +17,7 @@ export default function Projects() {
   return (
     <section
       id="all-projects"
-      className="py-20 sm:py-24 bg-[#0E0E13]/65 border-b border-[#262635]"
+      className="py-20 sm:py-24 bg-[#05122B]/65 border-b border-[#123B66]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
@@ -44,8 +44,8 @@ export default function Projects() {
                 onClick={() => setActiveCategory(category)}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#7C3AED] text-white"
-                    : "bg-[#13131A] border border-[#262635] text-[#A1A1AA] hover:border-[#7C3AED]/50 hover:text-[#F4F4F5]"
+                    ? "bg-[#1D6FF2] text-white"
+                    : "bg-[#071A35] border border-[#123B66] text-[#9CC3E8] hover:border-[#1D6FF2]/50 hover:text-[#EAF6FF]"
                 }`}
               >
                 {category}
@@ -56,13 +56,13 @@ export default function Projects() {
 
         {/* Responsive Grid */}
         {filteredProjects.length === 0 ? (
-          <div className="rounded-lg bg-[#13131A] border border-dashed border-[#262635] p-10 text-center">
-            <p className="text-lg font-semibold text-[#F4F4F5] mb-1">
+          <div className="rounded-lg bg-[#071A35] border border-dashed border-[#123B66] p-10 text-center">
+            <p className="text-lg font-semibold text-[#EAF6FF] mb-1">
               No projects in &ldquo;{activeCategory}&rdquo; yet
             </p>
-            <p className="text-sm text-[#A1A1AA]">
+            <p className="text-sm text-[#9CC3E8]">
               Add entries under this category in{" "}
-              <code className="font-mono text-[#C4B5FD]">src/data/projects.js</code>.
+              <code className="font-mono text-[#7DD3FC]">src/data/projects.js</code>.
             </p>
           </div>
         ) : (
@@ -75,20 +75,20 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="group flex flex-col rounded-lg bg-[#13131A] border border-[#262635] p-5 hover:border-[#7C3AED]/60 transition-colors"
+                className="group flex flex-col rounded-lg bg-[#071A35] border border-[#123B66] p-5 hover:border-[#1D6FF2]/60 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-3.5">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#C4B5FD]">
-                    <FolderGit2 className="w-3.5 h-3.5 text-[#8B5CF6]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#7DD3FC]">
+                    <FolderGit2 className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
                     {project.category}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-semibold text-[#F4F4F5] group-hover:text-[#C4B5FD] transition-colors mb-2">
+                <h3 className="text-lg font-semibold text-[#EAF6FF] group-hover:text-[#7DD3FC] transition-colors mb-2">
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-[#A1A1AA] leading-relaxed mb-5 flex-1">
+                <p className="text-sm text-[#9CC3E8] leading-relaxed mb-5 flex-1">
                   {project.shortDescription}
                 </p>
 
@@ -96,18 +96,18 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#0B0B0F] border border-[#262635] text-[#A1A1AA]"
+                      className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#030B1C] border border-[#123B66] text-[#9CC3E8]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="pt-3.5 border-t border-[#262635] flex items-center justify-between gap-2">
+                <div className="pt-3.5 border-t border-[#123B66] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#C4B5FD] hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#7DD3FC] hover:text-white cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Details</span>
@@ -120,7 +120,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} GitHub`}
-                        className="p-1.5 rounded bg-[#0B0B0F] border border-[#262635] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
+                        className="p-1.5 rounded bg-[#030B1C] border border-[#123B66] text-[#9CC3E8] hover:text-[#EAF6FF] hover:border-[#1D6FF2] transition-colors"
                       >
                         <Github className="w-3.5 h-3.5" />
                       </a>
@@ -131,7 +131,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} Live Demo`}
-                        className="p-1.5 rounded bg-[#0B0B0F] border border-[#262635] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[#7C3AED] transition-colors"
+                        className="p-1.5 rounded bg-[#030B1C] border border-[#123B66] text-[#9CC3E8] hover:text-[#EAF6FF] hover:border-[#1D6FF2] transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>

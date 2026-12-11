@@ -1,26 +1,11 @@
 import { motion } from "framer-motion";
-import { GraduationCap, TerminalSquare, GitCommitHorizontal } from "lucide-react";
+import { GraduationCap, Github, Code2, ArrowDown, ArrowUpRight } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { profile } from "../data/profile";
 
-// Deterministic subtle GitHub-style activity matrix pattern
-const activityLevels = [
-  1, 2, 0, 3, 2, 1, 4, 2, 3, 1, 0, 2, 3, 4, 2, 1,
-  0, 1, 3, 2, 4, 2, 1, 3, 2, 2, 1, 4, 3, 2, 1, 3,
-  2, 3, 1, 0, 2, 3, 4, 1, 2, 3, 4, 2, 1, 0, 2, 3,
-];
-
-const levelColors = [
-  "bg-[#1A1A24]",
-  "bg-[#4C1D95]/45",
-  "bg-[#6D28D9]/65",
-  "bg-[#7C3AED]/85",
-  "bg-[#A78BFA]",
-];
-
 export default function About() {
   return (
-    <section id="about" className="py-20 sm:py-24 border-b border-[#262635]">
+    <section id="about" className="py-20 sm:py-24 border-b border-[#123B66]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
           index="01"
@@ -29,7 +14,7 @@ export default function About() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left: Bio & Interests */}
+          {/* Left: Summary & Coding Profiles */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -37,59 +22,71 @@ export default function About() {
             transition={{ duration: 0.4 }}
             className="lg:col-span-7 space-y-5"
           >
-            <p className="text-base sm:text-lg text-[#F4F4F5] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#EAF6FF] leading-relaxed">
               {profile.about.summary}
             </p>
-            <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-              {profile.about.secondary}
-            </p>
 
-            {/* Areas of Interest */}
-            <div className="pt-3">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#C4B5FD] mb-3">
-                <TerminalSquare className="w-3.5 h-3.5 text-[#7C3AED]" aria-hidden="true" />
-                <span>Core Interests</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {profile.about.interests.map((interest) => (
-                  <span
-                    key={interest}
-                    className="px-3 py-1.5 rounded-md bg-[#13131A] border border-[#262635] font-mono text-xs text-[#E4E4E7] hover:border-[#7C3AED] transition-colors"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* GitHub-inspired Activity Strip */}
-            <div className="pt-4">
-              <div className="rounded-lg bg-[#13131A] border border-[#262635] p-4">
+            {/* Coding profile cards */}
+            <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a
+                href={profile.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-lg bg-[#071A35]/90 border border-[#123B66] p-4 hover:border-[#1D6FF2]/60 transition-colors"
+              >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A1A1AA]">
-                    <GitCommitHorizontal className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
-                    <span>Consistent building · 2024 – 2026</span>
+                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#7DD3FC]">
+                    <Github className="w-4 h-4" aria-hidden="true" />
+                    GitHub
                   </span>
-                  <span className="font-mono text-[11px] text-[#71717A]">
-                    @{profile.handle}
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#6B93BE] group-hover:text-[#7DD3FC] transition-colors"
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="font-mono text-xs text-[#9CC3E8]">
+                  @{profile.handle}
+                </p>
+                <div className="mt-3 rounded-md border border-[#123B66] bg-[#030B1C]/70 p-2">
+                  <img
+                    src={`https://ghchart.rshah.org/38BDF8/${profile.handle}`}
+                    alt={`GitHub contribution graph for ${profile.name}`}
+                    loading="lazy"
+                    className="w-full h-auto opacity-90"
+                  />
+                </div>
+              </a>
+
+              <a
+                href={profile.contact.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col rounded-lg bg-[#071A35]/90 border border-[#123B66] p-4 hover:border-[#1D6FF2]/60 transition-colors"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#7DD3FC]">
+                    <Code2 className="w-4 h-4" aria-hidden="true" />
+                    LeetCode
                   </span>
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#6B93BE] group-hover:text-[#7DD3FC] transition-colors"
+                    aria-hidden="true"
+                  />
                 </div>
-                <div
-                  className="grid grid-cols-16 gap-1.5"
-                  aria-hidden="true"
-                >
-                  {activityLevels.map((lvl, idx) => (
-                    <span
-                      key={idx}
-                      className={`h-3 rounded-[2px] ${levelColors[lvl]}`}
-                    />
-                  ))}
-                </div>
-              </div>
+                <p className="font-mono text-xs text-[#9CC3E8]">
+                  pbp_404
+                </p>
+                <p className="mt-3 text-sm text-[#9CC3E8] leading-relaxed">
+                  Practice in data structures and algorithms, mostly in Java.
+                </p>
+                <span className="mt-auto pt-4 font-mono text-xs text-[#7DD3FC]">
+                  View profile →
+                </span>
+              </a>
             </div>
           </motion.div>
 
-          {/* Right: Education & Specs Panel */}
+          {/* Right: Education vertical timeline */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -97,32 +94,40 @@ export default function About() {
             transition={{ duration: 0.4, delay: 0.08 }}
             className="lg:col-span-5"
           >
-            <div className="rounded-lg bg-[#13131A] border border-[#262635] overflow-hidden">
-              <div className="flex items-center justify-between px-5 py-3.5 bg-[#0F0F15] border-b border-[#262635]">
+            <div className="rounded-lg bg-[#071A35]/90 border border-[#123B66] overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-3.5 bg-[#061528] border-b border-[#123B66]">
                 <div className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-[#F4F4F5]">
-                    Education & Profile
+                  <GraduationCap className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+                  <h3 className="font-mono text-xs uppercase tracking-wider text-[#EAF6FF]">
+                    Education
                   </h3>
                 </div>
-                <span className="font-mono text-[11px] text-[#71717A]">sys.info</span>
+                <span className="font-mono text-[11px] text-[#6B93BE]">sys.info</span>
               </div>
 
-              <dl className="divide-y divide-[#262635] px-5">
-                {profile.about.quickFacts.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="py-3.5 flex flex-col gap-1"
-                  >
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-sm font-medium text-[#F4F4F5]">
-                      {fact.value}
-                    </dd>
+              <div className="p-5">
+                {profile.about.education.map((entry, idx) => (
+                  <div key={entry.institution}>
+                    <div className="relative rounded-md bg-[#030B1C]/55 border border-[#123B66] p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#6B93BE] mb-1">
+                        Institution
+                      </p>
+                      <p className="text-sm font-semibold text-[#EAF6FF] leading-snug">
+                        {entry.institution}
+                      </p>
+                      <p className="mt-2 text-xs text-[#9CC3E8] leading-relaxed">
+                        {entry.degree}
+                      </p>
+                    </div>
+
+                    {idx < profile.about.education.length - 1 && (
+                      <div className="flex justify-center py-1.5" aria-hidden="true">
+                        <ArrowDown className="w-3.5 h-3.5 text-[#38BDF8]" />
+                      </div>
+                    )}
                   </div>
                 ))}
-              </dl>
+              </div>
             </div>
           </motion.div>
         </div>
