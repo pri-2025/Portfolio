@@ -5,15 +5,16 @@ A modern, developer-focused personal portfolio website built with **React**, **V
 ## Tech Stack
 
 - **Framework:** React 19 + Vite 6
-- **Styling:** Tailwind CSS v4 (dark charcoal `#0B0B0F` base, `#13131A` surfaces, electric violet `#7C3AED` & soft lavender `#C4B5FD` accents)
+- **Styling:** Tailwind CSS v4 (deep blue `#0A1F45` base, `#102F5E` surfaces, `#2079F0` & `#8ADFFF` accents)
 - **Typography:** Space Grotesk, Inter, JetBrains Mono
 - **Animations:** Framer Motion
 - **Icons:** Lucide React
 
 ## Features
 
-- **Developer Hero:** Introduction, primary actions (`View Projects`, `Contact Me`, `Resume`), social/coding links (`GitHub`, `LinkedIn`, `LeetCode`, `Email`), and an interactive-style code editor + terminal preview.
-- **About & Activity:** Engineering background, education snapshot, core interests, and a GitHub-inspired activity grid.
+- **Animated Background:** Moving light streaks, circuit rails, pulsing nodes and a scrolling perspective floor grid in blue.
+- **Developer Hero:** Introduction, primary actions (`View Projects`, `Contact Me`, `Resume`), social/coding links (`GitHub`, `LinkedIn`, `LeetCode`, `Email`), and a code editor card.
+- **About & Coding Profiles:** Engineering summary, GitHub contribution graph, LeetCode card, and an education timeline with arrows.
 - **Interactive Journey Timeline:** Chronological milestones (`2024`–`2027`) with year filter tabs.
 - **Featured & Filterable Projects:** Dashboard-inspired featured cards (**TrustLens AI**, **GhostWire**), category-filtered project archive (`All`, `AI / ML`, `Web Development`, `FinTech / Cybersecurity`, `Software Development`, `Other`), and an accessible project details modal.
 - **Skills & Experience:** Categorized tech stack badges (no arbitrary skill bars) and leadership/hackathon/certification cards.
@@ -59,6 +60,18 @@ npm run dev
 # Build for production
 npm run build
 ```
+
+## Deployment (GitHub Pages)
+
+The site is published from the `docs/` folder on the `main` branch.
+
+```bash
+npm run build:pages
+```
+
+This writes a production build to `docs/`. Commit that folder, then set **Settings → Pages → Source: Deploy from a branch → main → /docs**. Do not pick `/(root)`: the root `index.html` is the Vite source file and will show a blank page.
+
+`base: "./"` in `vite.config.js` keeps asset paths relative, so the site works at `https://<user>.github.io/<repo>/`.
 
 ## Customization
 
