@@ -1,6 +1,6 @@
 import { profile, stats } from "./profile";
 import { featuredProjects, projects } from "./projects";
-import { timelineYears, phaseMeta, categoryLabel } from "./timeline";
+import { timelineYears, phaseMeta, phaseOrder, categoryLabel } from "./timeline";
 import { skills } from "./skills";
 import { experience } from "./experience";
 import { achievements } from "./achievements";
@@ -9,7 +9,6 @@ import { certifications } from "./certifications";
 export type { Project, ProjectCategory } from "./projects";
 export type {
   TimelineItem,
-  TimelinePhase,
   TimelineYear,
   PhaseKind,
   MilestoneCategory,
@@ -45,6 +44,7 @@ export {
   featuredProjects,
   timelineYears,
   phaseMeta,
+  phaseOrder,
   categoryLabel,
   skills,
   experience,

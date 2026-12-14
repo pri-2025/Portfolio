@@ -63,10 +63,11 @@ and `live`. Leave out `live` when there is no working demo.
 
 ### Journey
 
-`src/data/timeline.ts` groups entries by year, then by phase. The four phases are
-`foundations`, `community`, `ml` and `fintech`; their titles, icons and intros sit in
-`phaseMeta`. Years and periods come from commit history and the resume. Add a new
-year by adding an object to `timelineYears`.
+`src/data/timeline.ts` groups entries by year only. Each entry has a `kind`
+(`foundations`, `community`, `ml`, `fintech`), which picks its icon and accent colour.
+`phaseMeta` holds the four category titles shown in the legend. Years and periods come
+from commit history and the resume. Add a new year by adding an object to
+`timelineYears`.
 
 A featured project can appear as a compact milestone with `featured: true`. It then
 links to the Projects section instead of repeating its description.
@@ -86,7 +87,7 @@ Put the PDF at **`public/resume.pdf`** so the build copies it into `docs/`.
   tab completion and ↑ history
 - ⌘K / Ctrl+K command palette
 - Five equal project cards with Code and Live links
-- Scroll-driven journey with year anchors, phase icons and a progress line (GSAP)
+- Scroll-driven journey with year anchors, category icons, a legend and a progress line (GSAP)
 - Grouped skills with no proficiency scores, AI/ML and FinTech first
 - Experience and achievements sections, certifications marked completed or in progress
 - Terminal-style contact form with labels, validation and a mail-client hand-off
