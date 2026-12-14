@@ -60,15 +60,15 @@ export default function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="mb-6 inline-flex items-center gap-2.5 rounded border border-line bg-ink-card/80 px-3 py-1.5 font-mono text-[11px] text-dim"
+              className="mb-6 inline-flex items-center gap-2.5 rounded border border-line bg-ink-card/80 px-3 py-1.5 text-xs text-dim"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-neon opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-neon" />
               </span>
-              <span className="text-neon">available</span>
-              <span className="text-line-bright">|</span>
-              <span>b.tech ce &apos;28 · pune</span>
+              <span className="text-neon">Open to internships</span>
+              <span className="text-line-bright">·</span>
+              <span>B.Tech CE &apos;28 · Pune</span>
             </motion.div>
 
             <h1 className="whitespace-nowrap text-[clamp(2rem,4.7vw,4.15rem)] font-bold leading-[1.06] tracking-tight text-white">
@@ -103,8 +103,7 @@ export default function Hero() {
             </motion.p>
 
             <div className="mt-5 flex h-6 items-center gap-2 font-mono text-sm text-body/90">
-              <span className="text-neon">$</span>
-              <span className="text-dim">role --current</span>
+              <span className="text-neon">›</span>
               <span>{typed}</span>
               <span className="caret" aria-hidden="true" />
             </div>
@@ -221,13 +220,11 @@ export default function Hero() {
                     <div className="h-40 w-40 rotate-45 rounded-full border border-electric/25" />
                   </div>
                 )}
-                <span className="pointer-events-none absolute left-3 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neon/80">
-                  render --live
+                <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-neon/80">
+                  <span className="h-1 w-1 rounded-full bg-neon" aria-hidden="true" />
+                  live
                 </span>
               </div>
-              <p className="border-t border-line px-4 py-2.5 text-center font-mono text-[10px] uppercase tracking-[0.22em] text-dim">
-                orbit --node · online
-              </p>
             </div>
           </motion.div>
         </div>

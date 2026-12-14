@@ -5,7 +5,7 @@ export type Certification = {
 };
 
 export const certifications: Certification[] = [
-  { name: "Machine Learning & Data Science", issuer: "Zero to Mastery Academy", date: "Completed" },
+  { name: "Machine Learning & Data Science", issuer: "Zero to Mastery Academy", date: "Ongoing" },
   { name: "Core Java", issuer: "Internshala", date: "May 2025" },
   { name: "Microsoft Azure Fundamentals", issuer: "Microsoft", date: "Nov 2024" },
 ];

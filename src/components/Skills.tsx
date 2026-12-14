@@ -10,7 +10,7 @@ export default function Skills() {
           index="06"
           label="skills"
           title="The stack I work with."
-          subtitle="Grouped by area, not scored out of ten. These are the tools I use in coursework, projects and club work."
+          subtitle="Grouped by area. No scores out of ten."
         />
 
         <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
@@ -23,11 +23,10 @@ export default function Skills() {
               transition={{ duration: 0.4, delay: gi * 0.04 }}
               className="border-t border-line pt-4"
             >
-              <div className="flex items-baseline justify-between gap-3">
+              <div>
                 <h3 className="font-sans text-base font-semibold text-white">{group.group}</h3>
-                <span className="font-mono text-[10px] text-dim">{group.items.length}</span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-dim">{group.note}</p>
+            <p className="mt-1 text-xs leading-relaxed text-dim">{group.note}</p>
 
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {group.items.map((skill) => (

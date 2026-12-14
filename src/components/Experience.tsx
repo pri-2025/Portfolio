@@ -10,7 +10,7 @@ export default function Experience() {
           index="05"
           label="experience"
           title="Where I show up."
-          subtitle="Two technical communities and one events team. Each role taught me something the classroom did not."
+          subtitle="Two technical communities and one events team."
         />
 
         <div>

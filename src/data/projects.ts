@@ -1,5 +1,6 @@
 // Project copy. `featured: true` gets a large card; the rest go to the archive.
 // Add a project by copying one entry and filling every field.
+// Keep `problem` and `built` to two sentences each, and `features` to three short points.
 
 export type Project = {
   id: string;
@@ -21,42 +22,38 @@ export const projects: Project[] = [
   {
     id: "trustlens",
     name: "TrustLens AI",
-    tag: "Privacy-first scam message checker",
+    tag: "Scam message checker",
     year: "2026",
-    status: "Live · evaluated",
+    status: "Live",
     featured: true,
     badge: "#BuildHybridAI",
-    problem:
-      "People paste suspicious links, job offers and payment requests into tools that send the private text to a server.",
+    problem: "Most scam checkers send the private message to a server.",
     built:
-      "A Chrome extension (Manifest V3) in TypeScript and React. Rules run first, Gemini Nano runs on the device, and cloud Gemini only runs after the user sees a redacted preview and gives consent.",
+      "A Chrome extension that checks messages on your device. Rules run first, Gemini Nano runs locally, and the cloud is used only after you approve a redacted preview.",
     features: [
-      "Rules tier scored 100% precision with 0 false positives on a held-out set.",
-      "A diagnostic Nano evaluation found 20 false positives among 22 legitimate messages; model false positives were cut to 1 of 22.",
-      "PII redaction, consent preview and a local-only mode.",
-      "Firebase App Check and Remote Config for abuse control and tuning.",
+      "Rules scored 100% precision with no false positives on a held-out set.",
+      "Nano false positives cut from 20 of 22 messages to 1 of 22.",
+      "Local-only mode, plus consent before any data leaves the browser.",
     ],
-    stack: ["TypeScript", "React", "Chrome MV3", "Firebase AI Logic", "Gemini Nano"],
+    stack: ["TypeScript", "React", "Chrome MV3", "Gemini Nano"],
     code: "https://github.com/pri-2025/TrustLens-AI",
     live: "https://trustlens-ai-2325f.web.app",
   },
   {
     id: "ghostwire",
     name: "GhostWire",
-    tag: "Adversarial financial security",
+    tag: "Fraud detection",
     year: "2026",
     status: "In development",
     featured: true,
     badge: "Citi Hackathon",
-    problem:
-      "Fraud models are trained on past attacks. An attacker who knows the model can move just enough to pass.",
+    problem: "Fraud models learn from past attacks, so an attacker can move just enough to pass.",
     built:
-      "A fraud detection platform with XGBoost and PyTorch models, a FastAPI scoring service and a Java Spring Boot backend. The current build also covers adversarial test cases, explainable scores and a tamper-evident audit trail.",
+      "A fraud platform that scores transactions and then attacks its own models to find the gaps. A FastAPI service and a Spring Boot backend run side by side.",
     features: [
-      "Robust anomaly detection with adversarial test cases.",
-      "Explainable scores for each decision.",
-      "Tamper-evident transaction audit log.",
-      "Scoring service and backend kept separate so models can change on their own.",
+      "Adversarial test cases that probe the model.",
+      "A plain reason behind each score.",
+      "A transaction log that shows any edits.",
     ],
     stack: ["Python", "PyTorch", "XGBoost", "FastAPI", "Spring Boot"],
     code: "https://github.com/pri-2025/GhostWire",
@@ -65,58 +62,72 @@ export const projects: Project[] = [
   {
     id: "anvay",
     name: "Anvay: BlockCity",
-    tag: "Live event scoring platform",
+    tag: "Event scoring platform",
     year: "2026",
-    status: "Shipped · used live",
+    status: "Shipped",
     featured: true,
     problem:
-      "A 120-person Web3 event needed live scoring that would not fall over while everyone used it at once.",
+      "A 150-person Web3 event needed live scoring that would not fall over while everyone used it at once.",
     built:
-      "The scoring platform for the MLSC flagship Web3 event, with JWT access for organisers and participants. It handled 51,000 Firebase reads in under five minutes, so I moved the database to MongoDB during the event and kept it online.",
+      "The scoring site for MLSC's flagship event. When 51,000 Firebase reads landed in under five minutes, I moved the database to MongoDB during the event and kept it online.",
     features: [
-      "Used by 120+ participants during the event.",
-      "51K Firebase reads in under five minutes.",
-      "Database migrated to MongoDB mid-event without downtime.",
-      "JWT-based organisers and participant access.",
+      "Used by 150+ participants on the day.",
+      "Database moved mid-event with no downtime.",
+      "Separate access for organisers and participants.",
     ],
-    stack: ["Firebase", "MongoDB", "JWT", "React"],
+    stack: ["React", "Firebase", "MongoDB", "JWT"],
     code: "https://github.com/pri-2025/Anvay_MLSC_Webiste",
     live: "https://anvay-mlsc-website-psi.vercel.app",
   },
   {
     id: "openenv",
     name: "Adversarial Resume Screening",
-    tag: "Reinforcement learning environment",
+    tag: "Reinforcement learning",
     year: "2026",
-    status: "Hackathon submission",
+    status: "Hackathon entry",
     badge: "Meta PyTorch OpenEnv",
-    problem:
-      "Resume filters can be gamed. A hiring agent needs to stay fair while applicants adapt to it.",
+    problem: "Resume filters can be gamed. A hiring agent should stay fair while applicants adapt to it.",
     built:
-      "An OpenEnv reinforcement learning environment where the screening agent and the resumes compete. Submitted to the Meta PyTorch OpenEnv Hackathon.",
+      "A two-sided training environment where a screening agent and a set of resumes compete. A reward built from seven checks and penalties for out-of-role moves keeps the agent honest.",
     features: [
-      "Two-sided setting: the agent learns fair screening, resumes learn to beat it.",
-      "Built on PyTorch and the OpenEnv interface.",
-      "Reached the Top 800 of roughly 31,000 participants.",
+      "Fine-tuned Qwen2.5-1.5B and raised its training reward.",
+      "A demo UI deployed on Hugging Face Spaces.",
+      "Top 800 of roughly 31,000 participants.",
     ],
-    stack: ["Python", "PyTorch", "OpenEnv", "RL"],
+    stack: ["Python", "PyTorch", "OpenEnv", "Qwen2.5"],
     code: "https://github.com/pri-2025/OpenEnv-Meta-Hackathon---Adversarial-Resume-Screening-Environment",
+  },
+  {
+    id: "ml-projects",
+    name: "End-to-End ML Projects",
+    tag: "Bootcamp builds",
+    year: "2026",
+    status: "Complete",
+    problem: "A course explains the model, but not the whole path from raw data to a result you can trust.",
+    built:
+      "Three builds from a Zero to Mastery bootcamp: heart disease classification, bulldozer price prediction and dog breed classification.",
+    features: [
+      "Heart disease model at about 88% accuracy, compared across three algorithms.",
+      "Bulldozer prices from 400K+ records, tuned to about 0.24 RMSLE.",
+      "120 dog breeds from 10K+ images, using transfer learning.",
+    ],
+    stack: ["Python", "scikit-learn", "TensorFlow", "Pandas"],
   },
   {
     id: "grievance",
     name: "GrievanceRoute",
-    tag: "Complaint routing mini-project",
+    tag: "Complaint routing",
     year: "2025",
     status: "Mini-project",
-    problem: "Complaints sent to one general inbox wait, get forwarded, and lose their owner.",
+    problem: "Complaints sent to one inbox wait, get forwarded, and lose their owner.",
     built:
-      "A small AIML mini-project that classifies a grievance by category and routes it to the right desk. A Streamlit interface keeps the demo simple.",
+      "A small tool that reads a complaint, sorts it by category and sends it to the right desk. A Streamlit page keeps the demo simple.",
     features: [
       "Text classification with scikit-learn.",
-      "Category-based routing instead of a single queue.",
-      "Streamlit interface for entering and checking a complaint.",
+      "Routing by category instead of one queue.",
+      "Streamlit page to enter and check a complaint.",
     ],
-    stack: ["Python", "Streamlit", "scikit-learn", "NLP"],
+    stack: ["Python", "Streamlit", "scikit-learn"],
     code: "https://github.com/pri-2025/GrievanceRoute",
   },
 ];

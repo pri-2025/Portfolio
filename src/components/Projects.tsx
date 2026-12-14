@@ -110,30 +110,18 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
 
         <div className={wide ? "mt-5 grid gap-6 md:grid-cols-[1fr_1fr]" : "mt-4"}>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
-              the problem
-            </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-body/85">{project.problem}</p>
-
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
-              what i built
-            </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-dim">{project.built}</p>
+            <p className="text-sm leading-relaxed text-body sm:text-base">{project.problem}</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-dim">{project.built}</p>
           </div>
 
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
-              what stands out
-            </p>
-            <ul className="mt-2 space-y-2">
-              {project.features.map((feature) => (
-                <li key={feature} className="flex gap-2 text-sm leading-relaxed text-body/85">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neon/80" aria-hidden="true" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="space-y-2">
+            {project.features.map((feature) => (
+              <li key={feature} className="flex gap-2 text-sm leading-relaxed text-body/85">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neon/80" aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="relative mt-6 flex flex-wrap gap-1.5">
@@ -161,7 +149,7 @@ export default function Projects() {
           index="03"
           label="projects"
           title="Work, with the details."
-          subtitle="Three builds I care about most, then the archive. Each card says what the problem was, what I built and where it stands."
+          subtitle="Three builds I care about most, then the archive. Each card says the problem and where it stands."
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -173,12 +161,7 @@ export default function Projects() {
         <div className="mt-14">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-dim">
-                archive
-              </p>
-              <h3 className="mt-1.5 font-sans text-xl font-semibold text-white">
-                Other things I built
-              </h3>
+              <h3 className="font-sans text-xl font-semibold text-white">Other things I built</h3>
             </div>
             <span className="font-mono text-[10px] text-dim">
               {archiveProjects.length} projects

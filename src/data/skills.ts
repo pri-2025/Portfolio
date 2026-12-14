@@ -10,13 +10,14 @@ export const skills: SkillGroup[] = [
   {
     group: "Programming Languages",
     note: "What I write day to day",
-    items: ["Python", "Java", "TypeScript", "SQL"],
+    items: ["Python", "Java", "TypeScript", "JavaScript", "SQL"],
   },
   {
     group: "AI / Machine Learning",
     note: "Models, evaluation and the parts around them",
     items: [
       "PyTorch",
+      "TensorFlow",
       "XGBoost",
       "Scikit-learn",
       "Pandas",
@@ -32,7 +33,7 @@ export const skills: SkillGroup[] = [
   {
     group: "Web Development",
     note: "Interfaces and browser extensions",
-    items: ["React", "HTML", "CSS", "Bootstrap", "Chrome Extensions (Manifest V3)"],
+    items: ["React", "Vite", "HTML", "CSS", "Bootstrap", "Chrome Extensions (Manifest V3)"],
   },
   {
     group: "Backend & Databases",
@@ -42,7 +43,7 @@ export const skills: SkillGroup[] = [
   {
     group: "Developer Tools",
     note: "How the work ships",
-    items: ["Git", "GitHub", "Firebase Hosting", "Vercel"],
+    items: ["Git", "GitHub", "Docker", "Firebase Hosting", "Vercel"],
   },
   {
     group: "Core Computer Science",

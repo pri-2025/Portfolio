@@ -19,11 +19,10 @@ export const profile = {
     "Problem solver on LeetCode",
   ],
   heroIntro:
-    "I build software, explore intelligent systems, and turn ideas into practical solutions. Third-year Computer Engineering student at Cummins College, Pune.",
+    "I build software, explore AI, and turn ideas into working products. Third-year Computer Engineering student in Pune.",
   about: [
-    "I am a third-year Computer Engineering student at Cummins College of Engineering for Women, Pune. Most of what I know started as a small idea I wanted to try: a tool, a website, a model that solved an annoying problem.",
-    "That habit pulled me toward AI/ML and software development. I like the part where an idea becomes a working system: reading the docs, breaking the problem down, and shipping something another person can use. I am still learning, and I would rather measure my work than guess at it.",
-    "Outside class I help run two technical communities at college. I co-head Mozilla Campus Club and build web platforms for Microsoft Learn Student Chapter. I also solve problems on LeetCode and CodeChef, mostly because I enjoy the puzzle.",
+    "I am a third-year Computer Engineering student at Cummins College, Pune. I learn by building: a tool, a website, or a model that fixes something annoying.",
+    "That habit led me to AI/ML and backend work. I like the small steps: read the docs, break the problem down, ship something another person can use. Outside class I help run two technical communities on campus.",
   ],
   links: {
     github: "https://github.com/pri-2025",
@@ -38,7 +37,7 @@ export const profile = {
 
 export const stats = [
   { label: "CGPA", value: "8.4 / 10" },
-  { label: "Hackathon", value: "Top 800 / 31k" },
-  { label: "Event load", value: "51K reads / 5 min" },
-  { label: "Scholarship", value: "Qualys '24 '25" },
+  { label: "Hackathon", value: "Top 800" },
+  { label: "Live event", value: "150+ people" },
+  { label: "Scholarship", value: "Qualys, 2 years" },
 ];

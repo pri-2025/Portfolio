@@ -11,7 +11,7 @@ export default function Achievements() {
           index="07"
           label="achievements"
           title="Results worth mentioning."
-          subtitle="A few rankings, a scholarship and three certifications. Only the ones I can back up."
+          subtitle="A few rankings, a scholarship and three certifications I can back up."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
@@ -71,8 +71,8 @@ export default function Achievements() {
               ))}
             </div>
 
-            <p className="mt-5 font-mono text-[11px] leading-relaxed text-dim">
-              Also active on LeetCode and CodeChef. Brush-up, not a leaderboard claim.
+            <p className="mt-5 text-xs leading-relaxed text-dim">
+              Also on LeetCode and CodeChef for practice.
             </p>
           </div>
         </div>

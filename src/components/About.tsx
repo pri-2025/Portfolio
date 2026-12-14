@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Cpu, Target } from "lucide-react";
+import { MapPin, GraduationCap } from "lucide-react";
 import { profile } from "../data";
 import { SectionHead } from "./TerminalSection";
 import GeoObject from "./GeoObject";
@@ -19,7 +19,7 @@ export default function About() {
           index="01"
           label="about"
           title="A student developer who likes to ship."
-          subtitle="What I study, what I build, and how I got here."
+          subtitle="What I study, what I build, and what I am doing now."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
@@ -120,26 +120,13 @@ export default function About() {
               </dl>
             </div>
 
-            <div className="grid grid-cols-[1fr_auto] items-center gap-4 rounded border border-line bg-ink-soft/60 p-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-dim">
-                  approach
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-body/85">
-                  Break the problem down. Build the smallest working version. Measure it.
-                </p>
-              </div>
-              <Cpu className="hidden h-5 w-5 text-plasma sm:block" aria-hidden="true" />
-            </div>
-
             <div className="panel overflow-hidden rounded">
-              <GeoObject shape="icosa" caption="render --wireframe · live" />
+              <GeoObject shape="icosa" />
             </div>
 
             <p className="flex items-center gap-2 font-mono text-[11px] text-dim">
               <MapPin className="h-3.5 w-3.5 text-neon" aria-hidden="true" />
               {profile.location}
-              <Target className="ml-auto h-3.5 w-3.5 text-electric" aria-hidden="true" />
             </p>
           </motion.div>
         </div>

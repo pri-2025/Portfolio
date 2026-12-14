@@ -1,34 +1,40 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Award, FolderGit2, GraduationCap, Trophy, Users } from "lucide-react";
-import { categoryLabel, timeline, type MilestoneCategory } from "../data";
+import { timeline, categoryLabel, type MilestoneCategory, type TimelineItem } from "../data";
 import { SectionHead } from "./TerminalSection";
 import { useReducedMotion } from "../lib/useMediaQuery";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const categoryStyle: Record<MilestoneCategory, string> = {
-  education: "text-electric border-electric/30",
-  project: "text-neon border-neon/30",
-  hackathon: "text-plasma border-plasma/30",
-  leadership: "text-neon border-neon/30",
-  scholarship: "text-plasma border-plasma/30",
-  achievement: "text-electric border-electric/30",
+const categoryDot: Record<MilestoneCategory, string> = {
+  education: "bg-electric",
+  project: "bg-neon",
+  hackathon: "bg-plasma",
+  leadership: "bg-neon",
+  scholarship: "bg-plasma",
+  achievement: "bg-electric",
 };
 
-const categoryIcon: Record<MilestoneCategory, typeof Award> = {
-  education: GraduationCap,
-  project: FolderGit2,
-  hackathon: Trophy,
-  leadership: Users,
-  scholarship: Award,
-  achievement: Award,
-};
+function groupByYear(items: TimelineItem[]) {
+  const groups: { year: string; items: TimelineItem[] }[] = [];
+
+  for (const item of items) {
+    const last = groups[groups.length - 1];
+    if (last && last.year === item.year) {
+      last.items.push(item);
+    } else {
+      groups.push({ year: item.year, items: [item] });
+    }
+  }
+
+  return groups;
+}
 
 export default function Timeline() {
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const groups = groupByYear(timeline);
 
   useEffect(() => {
     if (reduced || !root.current) return;
@@ -43,7 +49,7 @@ export default function Timeline() {
           scrollTrigger: {
             trigger: root.current,
             start: "top 75%",
-            end: "bottom 65%",
+            end: "bottom 70%",
             scrub: 0.4,
           },
         }
@@ -52,10 +58,10 @@ export default function Timeline() {
       gsap.utils.toArray<HTMLElement>(".tl-item").forEach((item) => {
         gsap.from(item, {
           opacity: 0,
-          y: 24,
-          duration: 0.55,
+          y: 18,
+          duration: 0.5,
           ease: "power2.out",
-          scrollTrigger: { trigger: item, start: "top 90%", once: true },
+          scrollTrigger: { trigger: item, start: "top 92%", once: true },
         });
       });
     }, root);
@@ -68,8 +74,6 @@ export default function Timeline() {
     };
   }, [reduced]);
 
-  let lastYear = "";
-
   return (
     <section id="journey" className="border-t border-line py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -77,75 +81,55 @@ export default function Timeline() {
           index="04"
           label="journey"
           title="How I got here."
-          subtitle="Education, projects, hackathons, leadership and scholarships, in order. Dates are the ones I can verify."
+          subtitle="Newest first. Projects, roles and awards, with only the dates I can check."
         />
 
         <div ref={root} className="relative">
-          <div className="absolute bottom-1 left-[5px] top-2 w-px bg-line" aria-hidden="true">
+          <div className="absolute bottom-0 left-[3px] top-2 w-px bg-line" aria-hidden="true">
             <div className="tl-progress h-full w-px origin-top bg-gradient-to-b from-electric via-neon to-plasma" />
           </div>
 
-          <ol>
-            {timeline.map((item) => {
-              const Icon = categoryIcon[item.category];
-              const showYear = item.year !== lastYear;
-              lastYear = item.year;
+          <ol className="space-y-10 sm:space-y-12">
+            {groups.map((group) => (
+              <li key={group.year} className="relative pl-7 sm:pl-9">
+                <span
+                  className="absolute left-0 top-2.5 flex h-1.5 w-1.5 items-center justify-center rounded-full bg-neon shadow-[0_0_8px_1px_rgba(57,255,136,0.5)]"
+                  aria-hidden="true"
+                />
 
-              return (
-                <li key={`${item.period}-${item.title}`} className="tl-item relative pl-8 sm:pl-12">
-                  <span
-                    className="absolute left-0 top-3 flex h-3 w-3 items-center justify-center rounded-full border border-line-bright bg-ink"
-                    aria-hidden="true"
-                  >
-                    <span className="h-1 w-1 rounded-full bg-neon shadow-[0_0_8px_1px_rgba(57,255,136,0.55)]" />
-                  </span>
+                <h3 className="font-mono text-sm font-semibold tracking-[0.16em] text-white/90">
+                  {group.year}
+                </h3>
 
-                  <div className="grid gap-2 pb-8 sm:grid-cols-[88px_1fr] sm:gap-6">
-                    <div className="sm:pt-1.5">
-                      {showYear && (
-                        <span className="font-mono text-lg font-semibold text-white/90">
-                          {item.year}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="border-b border-line pb-6">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
-                          {item.period}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded border bg-ink-soft/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${categoryStyle[item.category]}`}
-                        >
-                          <Icon className="h-3 w-3" aria-hidden="true" />
+                <ul className="mt-4 space-y-6">
+                  {group.items.map((item) => (
+                    <li key={item.title} className="tl-item">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {item.period && (
+                          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">
+                            {item.period}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1.5 text-[11px] text-dim">
+                          <span
+                            className={`h-1 w-1 rounded-full ${categoryDot[item.category]}`}
+                            aria-hidden="true"
+                          />
                           {categoryLabel[item.category]}
                         </span>
                       </div>
 
-                      <h3 className="mt-2 font-sans text-lg font-semibold text-white">
+                      <h4 className="mt-1 font-sans text-base font-semibold text-white sm:text-lg">
                         {item.title}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-dim">{item.org}</p>
-
-                      <ul className="mt-2.5 space-y-1.5">
-                        {item.points.map((point) => (
-                          <li
-                            key={point}
-                            className="flex gap-2 text-sm leading-relaxed text-body/80"
-                          >
-                            <span
-                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-line-bright"
-                              aria-hidden="true"
-                            />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
+                      </h4>
+                      <p className="mt-0.5 max-w-2xl text-sm leading-relaxed text-dim">
+                        {item.detail}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
           </ol>
         </div>
       </div>

@@ -1,4 +1,5 @@
-// Journey milestones, oldest first. Only verified dates and facts.
+// Journey milestones, newest first. Dates and facts from the resume.
+// Each entry is one short line. Add the newest milestone at the top.
 
 export type MilestoneCategory =
   | "education"
@@ -10,104 +11,94 @@ export type MilestoneCategory =
 
 export type TimelineItem = {
   year: string;
-  period: string;
+  period?: string;
   title: string;
-  org: string;
   category: MilestoneCategory;
-  points: string[];
+  detail: string;
 };
 
 export const timeline: TimelineItem[] = [
   {
-    year: "2024",
-    period: "Sep 2024",
-    title: "Started B.Tech Computer Engineering",
-    org: "Cummins College of Engineering for Women, Pune",
-    category: "education",
-    points: ["CGPA 8.4/10. Coursework in AI/ML, databases, networks and software engineering."],
+    year: "2026",
+    period: "Dec 2026 – now",
+    title: "GhostWire",
+    category: "project",
+    detail:
+      "Citi Hackathon. A fraud platform with anomaly detection, adversarial tests and scores it can explain.",
   },
   {
-    year: "2024",
-    period: "Nov 2024",
-    title: "Microsoft Azure Fundamentals",
-    org: "Certification",
+    year: "2026",
+    period: "Nov 2026 – Dec 2026",
+    title: "TrustLens AI",
+    category: "project",
+    detail:
+      "A Chrome extension that checks scam messages on the device, and asks before anything leaves the browser.",
+  },
+  {
+    year: "2026",
+    period: "May 2026 – Jun 2026",
+    title: "End-to-End ML Projects",
+    category: "project",
+    detail:
+      "Three bootcamp builds: heart disease classification, bulldozer prices and dog breeds.",
+  },
+  {
+    year: "2026",
+    period: "Feb 2026 – Apr 2026",
+    title: "Meta PyTorch OpenEnv Hackathon",
+    category: "hackathon",
+    detail:
+      "Top 800 of roughly 31,000. An adversarial resume-screening environment, fine-tuned on Qwen2.5.",
+  },
+  {
+    year: "2026",
+    period: "Feb 2026 – Mar 2026",
+    title: "Anvay: BlockCity",
+    category: "project",
+    detail:
+      "MLSC's Web3 event site. Scored for 150+ participants, and moved to MongoDB mid-event when 51K reads hit in five minutes.",
+  },
+  {
+    year: "2026",
+    title: "Dhairya '26 Parliamentary Debate",
     category: "achievement",
-    points: ["Certified in cloud basics: services, pricing and governance."],
+    detail: "Semi-finalist, with the highest-scoring team going into the semis.",
+  },
+  {
+    year: "2025",
+    period: "Nov 2025 – now",
+    title: "Web Dev Architect, MLSC CCOEW",
+    category: "leadership",
+    detail: "Build the chapter's event sites and internal tools.",
+  },
+  {
+    year: "2025",
+    period: "Aug 2025 – now",
+    title: "Co-Head, Mozilla Campus Club CCOEW",
+    category: "leadership",
+    detail:
+      "Ran a two-day Hacktoberfest workshop for 250+ participants, and a month-long online Mini Hacktoberfest.",
   },
   {
     year: "2024",
     period: "Nov 2024 – Oct 2025",
-    title: "Event Management Team Member",
-    org: "E-Cell, CCOEW",
+    title: "Event Management Team, E-Cell CCOEW",
     category: "leadership",
-    points: ["Helped run flagship entrepreneurship events and anchored the FY 2025–26 orientation."],
+    detail: "Helped run flagship events and anchored the FY 2025–26 orientation for 250+ attendees.",
   },
   {
     year: "2024",
     period: "2024 & 2025",
     title: "Qualys Scholarship",
-    org: "Qualys",
     category: "scholarship",
-    points: ["Selected in two consecutive years."],
+    detail: "Selected in two consecutive years.",
   },
   {
-    year: "2025",
-    period: "May 2025",
-    title: "Core Java",
-    org: "Internshala",
-    category: "achievement",
-    points: ["Completed a Core Java certification."],
-  },
-  {
-    year: "2025",
-    period: "Aug 2025 – Present",
-    title: "Co-Head",
-    org: "Mozilla Campus Club, CCOEW",
-    category: "leadership",
-    points: [
-      "Co-ran a frontend workshop at Hacktoberfest 2025 for 50+ students.",
-      "Run coding sessions and help members make their first open-source contributions.",
-    ],
-  },
-  {
-    year: "2025",
-    period: "Nov 2025 – Present",
-    title: "Web Dev Architect",
-    org: "Microsoft Learn Student Chapter, CCOEW",
-    category: "leadership",
-    points: ["Build the chapter's web platforms and internal tools, including the Anvay event site."],
-  },
-  {
-    year: "2026",
-    period: "2026",
-    title: "Anvay: BlockCity",
-    org: "MLSC flagship Web3 event",
-    category: "project",
-    points: ["Scored a 120+ participant event and survived 51K Firebase reads in under five minutes."],
-  },
-  {
-    year: "2026",
-    period: "2026",
-    title: "TrustLens AI & GhostWire",
-    org: "Independent builds",
-    category: "project",
-    points: ["Shipped a privacy-first scam checker, then started a fraud platform built for attackers."],
-  },
-  {
-    year: "2026",
-    period: "2026",
-    title: "Meta PyTorch OpenEnv Hackathon",
-    org: "Top 800 of ~31,000",
-    category: "hackathon",
-    points: ["Built an adversarial resume-screening RL environment."],
-  },
-  {
-    year: "2026",
-    period: "2026",
-    title: "Dhairya '26 Parliamentary Debate",
-    org: "Finalist",
-    category: "achievement",
-    points: ["Reached the final round."],
+    year: "2024",
+    period: "Sep 2024",
+    title: "B.Tech Computer Engineering, Cummins College",
+    category: "education",
+    detail: "CGPA 8.4 / 10. Coursework in AI/ML, databases and software engineering.",
   },
 ];
 
