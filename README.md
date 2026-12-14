@@ -94,7 +94,4 @@ Put the PDF at **`public/resume.pdf`** so the build copies it into `docs/`.
 - Konami code easter egg
 - Respects `prefers-reduced-motion`; heavy 3D is desktop-only
 
-## Temporarily hidden
 
-The Qualys Scholarship entry is commented out in `timeline.ts`, `profile.ts` and
-`achievements.ts`. Search for `QUALYS` to find and restore it.
