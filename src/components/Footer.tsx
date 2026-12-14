@@ -51,7 +51,10 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 font-mono text-[10px] text-dim">
           <span>built with react · three · gsap · tailwind</span>
-          <span>↑↑↓↓←→←→ba</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1 w-1 rounded-full bg-neon" aria-hidden="true" />
+            status: online · pune, in
+          </span>
         </div>
       </div>
     </footer>

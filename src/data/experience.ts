@@ -1,5 +1,5 @@
 // Roles and community work. Titles, dates and numbers from the resume.
-// Two or three short points per role keeps this section readable.
+// Leadership stays secondary to the AI/ML and FinTech work.
 
 export type Experience = {
   role: string;
@@ -12,13 +12,13 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "Web Dev Architect",
+    role: "Web Development Architect",
     org: "Microsoft Learn Student Chapter, CCOEW",
     period: "Nov 2025 – Present",
-    summary: "Build the chapter's websites and internal tools.",
+    summary: "Contribute to the chapter's technical initiatives and its digital platforms.",
     points: [
-      "Built the Anvay: BlockCity scoring site for the flagship Web3 event, used by 150+ participants.",
-      "Kept it online through 51K Firebase reads in five minutes by moving the database to MongoDB mid-event.",
+      "Build and maintain event websites and internal tools.",
+      "Worked on Anvay: BlockCity, the scoring platform for the flagship Web3 event.",
     ],
     tags: ["React", "Firebase", "MongoDB"],
   },
@@ -26,20 +26,20 @@ export const experience: Experience[] = [
     role: "Co-Head",
     org: "Mozilla Campus Club, CCOEW",
     period: "Aug 2025 – Present",
-    summary: "Run the club with the core team and teach web basics to new members.",
+    summary: "Co-lead club initiatives and community activities.",
     points: [
-      "Ran a two-day Hacktoberfest workshop for 250+ participants.",
-      "Ran a month-long online Mini Hacktoberfest for college students.",
+      "Help organise technical workshops and open-source activities.",
+      "Ran a two-day Hacktoberfest workshop for 250+ participants, and a month-long Mini Hacktoberfest.",
     ],
-    tags: ["Community", "Frontend", "Open source"],
+    tags: ["Community", "Open source", "Workshops"],
   },
   {
     role: "Event Management Team Member",
     org: "E-Cell, CCOEW",
     period: "Nov 2024 – Oct 2025",
-    summary: "Helped organise entrepreneurship events on campus.",
+    summary: "Contributed to planning and execution of entrepreneurship events.",
     points: [
-      "Ran flagship events from planning to the event day.",
+      "Helped organise campus initiatives and flagship events.",
       "Anchored the FY 2025–26 orientation for 250+ attendees.",
     ],
     tags: ["Events", "Public speaking"],

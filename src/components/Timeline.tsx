@@ -81,7 +81,7 @@ export default function Timeline() {
           index="04"
           label="journey"
           title="How I got here."
-          subtitle="Newest first. Projects, roles and awards, with only the dates I can check."
+          subtitle="Projects, milestones and experiences that shaped my journey."
         />
 
         <div ref={root} className="relative">

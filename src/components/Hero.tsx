@@ -96,16 +96,17 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-electric sm:text-sm"
+              className="mt-4 font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-electric sm:text-xs sm:tracking-[0.22em]"
             >
               {profile.title}
-              <span className="text-dim"> — {profile.tagline}</span>
             </motion.p>
 
-            <div className="mt-5 flex h-6 items-center gap-2 font-mono text-sm text-body/90">
-              <span className="text-neon">›</span>
-              <span>{typed}</span>
-              <span className="caret" aria-hidden="true" />
+            <div className="mt-5 flex min-h-[3rem] items-start gap-2 font-mono text-xs leading-relaxed text-body/90 sm:min-h-[1.75rem] sm:text-sm">
+              <span className="text-neon" aria-hidden="true">›</span>
+              <span>
+                {typed}
+                <span className="caret" aria-hidden="true" />
+              </span>
             </div>
 
             <motion.p
@@ -232,10 +233,10 @@ export default function Hero() {
         <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-ink-card/90 px-4 py-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
                 {stat.label}
               </p>
-              <p className="mt-1 font-mono text-sm text-body">{stat.value}</p>
+              <p className="mt-1 font-mono text-[13px] leading-snug text-body">{stat.value}</p>
             </div>
           ))}
         </div>

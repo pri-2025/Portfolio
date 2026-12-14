@@ -1,14 +1,15 @@
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { profile } from "../data";
 import { SectionHead } from "./TerminalSection";
 import GeoObject from "./GeoObject";
 
 const now = [
-  "building TrustLens AI and GhostWire",
-  "Web Dev Architect, MLSC CCEW",
-  "Co-Head, Mozilla Campus Club CCEW",
-  "open to SWE / AI-ML internships",
+  "Exploring AI/ML applications in financial technology",
+  "Developing GhostWire, an AI-driven financial security project",
+  "Built TrustLens AI, a privacy-first scam detection extension",
+  "Web Development Architect, Microsoft Learn Student Chapter CCOEW",
+  "Co-Head, Mozilla Campus Club CCOEW",
 ];
 
 export default function About() {
@@ -19,7 +20,7 @@ export default function About() {
           index="01"
           label="about"
           title="A student developer who likes to ship."
-          subtitle="What I study, what I build, and what I am doing now."
+          subtitle="Curious about intelligent systems, financial technology and the problems worth solving."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
@@ -56,16 +57,16 @@ export default function About() {
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-dim">
                 right now
               </p>
-              <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              <ul className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                 {now.map((item, i) => (
-                  <li key={item} className="flex gap-2 text-sm text-body/85">
+                  <li key={item} className="flex gap-2 text-sm leading-relaxed text-body/85">
                     <span
                       className={i % 2 === 0 ? "text-neon" : "text-electric"}
                       aria-hidden="true"
                     >
                       /
                     </span>
-                    {item}
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -105,17 +106,13 @@ export default function About() {
                   </dt>
                   <dd className="mt-0.5 font-mono text-sm text-body">2024 – 2028</dd>
                 </div>
-                <div>
+                <div className="col-span-2">
                   <dt className="font-mono text-[10px] uppercase tracking-wider text-dim">
-                    base
+                    relevant focus
                   </dt>
-                  <dd className="mt-0.5 text-sm text-body">{profile.location}</dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-dim">
-                    focus
-                  </dt>
-                  <dd className="mt-0.5 text-sm text-body">AI / ML · Backend</dd>
+                  <dd className="mt-0.5 text-sm leading-relaxed text-body">
+                    AI/ML, data science and software engineering
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -123,11 +120,6 @@ export default function About() {
             <div className="panel overflow-hidden rounded">
               <GeoObject shape="icosa" />
             </div>
-
-            <p className="flex items-center gap-2 font-mono text-[11px] text-dim">
-              <MapPin className="h-3.5 w-3.5 text-neon" aria-hidden="true" />
-              {profile.location}
-            </p>
           </motion.div>
         </div>
       </div>

@@ -9,8 +9,8 @@ export default function Experience() {
         <SectionHead
           index="05"
           label="experience"
-          title="Where I show up."
-          subtitle="Two technical communities and one events team."
+          title="Where I contribute."
+          subtitle="Technical communities, leadership and initiatives beyond the classroom."
         />
 
         <div>
@@ -21,7 +21,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
-              className="grid gap-5 border-t border-line py-7 first:border-t-0 first:pt-0 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12"
+              className="grid gap-4 border-t border-line py-7 first:border-t-0 first:pt-0 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12"
             >
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-electric">
@@ -30,7 +30,7 @@ export default function Experience() {
                 <h3 className="mt-2 font-sans text-xl font-semibold text-white sm:text-2xl">
                   {role.role}
                 </h3>
-                <p className="mt-1 text-sm text-dim">{role.org}</p>
+                <p className="mt-1 text-sm leading-relaxed text-dim">{role.org}</p>
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {role.tags.map((tag) => (
@@ -42,7 +42,7 @@ export default function Experience() {
               </div>
 
               <div>
-                <p className="text-sm text-body/90 sm:text-base">{role.summary}</p>
+                <p className="text-sm leading-relaxed text-body/90 sm:text-base">{role.summary}</p>
                 <ul className="mt-3 space-y-2">
                   {role.points.map((point) => (
                     <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-dim">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { profile, projects, skills } from "../data";
+import { achievements, experience, profile, projects, skills } from "../data";
 import { scrollToId } from "../lib/scroll";
 
 type Line = { id: number; kind: "input" | "output" | "ok" | "error" | "dim"; text: string };
@@ -10,6 +10,8 @@ const commands = [
   "about",
   "projects",
   "skills",
+  "experience",
+  "achievements",
   "contact",
   "resume",
   "clear",
@@ -22,7 +24,7 @@ const nextId = () => ++lineId;
 
 const welcome: Line[] = [
   { id: nextId(), kind: "dim", text: "guest@prisha:~$ session opened" },
-  { id: nextId(), kind: "ok", text: "type 'help' to see the commands. ↑ recalls history, tab completes." },
+  { id: nextId(), kind: "ok", text: "type 'help' for the command list. ↑ history, tab completes." },
 ];
 
 function runCommand(raw: string): { lines: Line[]; clear?: boolean } {
@@ -33,11 +35,13 @@ function runCommand(raw: string): { lines: Line[]; clear?: boolean } {
       return {
         lines: [
           { id: nextId(), kind: "output", text: "available commands:" },
-          { id: nextId(), kind: "dim", text: "  help      this list" },
-          { id: nextId(), kind: "dim", text: "  about     who i am" },
-          { id: nextId(), kind: "dim", text: "  projects  shipped work" },
-          { id: nextId(), kind: "dim", text: "  skills    tools by area" },
-          { id: nextId(), kind: "dim", text: "  contact   email, phone, profiles" },
+          { id: nextId(), kind: "dim", text: "  help          this list" },
+          { id: nextId(), kind: "dim", text: "  about         who i am" },
+          { id: nextId(), kind: "dim", text: "  projects      featured work and the archive" },
+          { id: nextId(), kind: "dim", text: "  skills        tools by area" },
+          { id: nextId(), kind: "dim", text: "  experience    roles and communities" },
+          { id: nextId(), kind: "dim", text: "  achievements  ranks, scholarship, certifications" },
+          { id: nextId(), kind: "dim", text: "  contact       email and profiles" },
           { id: nextId(), kind: "dim", text: "  resume    download resume.pdf" },
           { id: nextId(), kind: "dim", text: "  whoami    short profile" },
           { id: nextId(), kind: "dim", text: "  socials   profile links" },
@@ -72,6 +76,26 @@ function runCommand(raw: string): { lines: Line[]; clear?: boolean } {
         ]),
       };
 
+    case "experience":
+      return {
+        lines: experience.flatMap((role) => [
+          { id: nextId(), kind: "ok" as const, text: `${role.role} — ${role.org}` },
+          { id: nextId(), kind: "dim" as const, text: `  ${role.period}` },
+        ]),
+      };
+
+    case "achievements":
+      return {
+        lines: [
+          ...achievements.map((item) => ({
+            id: nextId(),
+            kind: "ok" as const,
+            text: `${item.title} (${item.year})`,
+          })),
+          { id: nextId(), kind: "dim", text: "  type 'resume' to see the full PDF" },
+        ],
+      };
+
     case "skills":
       return {
         lines: skills.map((group) => ({
@@ -84,8 +108,7 @@ function runCommand(raw: string): { lines: Line[]; clear?: boolean } {
     case "contact":
       return {
         lines: [
-          { id: nextId(), kind: "output", text: `email    ${profile.links.email}` },
-          { id: nextId(), kind: "output", text: `phone    ${profile.phone}` },
+          { id: nextId(), kind: "ok", text: `email    ${profile.links.email}` },
           { id: nextId(), kind: "output", text: `github   ${profile.links.github}` },
           { id: nextId(), kind: "output", text: `linkedin ${profile.links.linkedin}` },
           { id: nextId(), kind: "output", text: `leetcode ${profile.links.leetcode}` },
@@ -212,7 +235,7 @@ export default function TerminalSection() {
           index="02"
           label="terminal"
           title="Ask the shell instead of scrolling."
-          subtitle="A real input. Try help, projects, skills or contact."
+          subtitle="A small interactive way to explore my work, interests and projects. The sections below work without it."
         />
 
         <motion.div
@@ -279,7 +302,7 @@ export default function TerminalSection() {
         </motion.div>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {["help", "projects", "skills", "contact"].map((cmd) => (
+          {["help", "projects", "skills", "experience", "achievements", "contact"].map((cmd) => (
             <button
               key={cmd}
               type="button"
@@ -319,7 +342,7 @@ export function SectionHead({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5 }}
-      className="mb-10"
+      className="mb-12 sm:mb-14"
     >
       <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-dim">
         <span className="text-neon">{index}</span> // {label}
@@ -327,7 +350,9 @@ export function SectionHead({
       <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-white sm:text-[2rem]">
         {title}
       </h2>
-      {subtitle && <p className="mt-2 max-w-2xl text-sm text-dim sm:text-base">{subtitle}</p>}
+      {subtitle && (
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-dim sm:text-base">{subtitle}</p>
+      )}
     </motion.div>
   );
 }

@@ -1,12 +1,12 @@
 import { profile, stats } from "./profile";
-import { archiveProjects, featuredProjects, projects } from "./projects";
+import { archiveCategories, archiveProjects, featuredProjects, projects } from "./projects";
 import { timeline, categoryLabel } from "./timeline";
 import { skills } from "./skills";
 import { experience } from "./experience";
 import { achievements } from "./achievements";
 import { certifications } from "./certifications";
 
-export type { Project } from "./projects";
+export type { Project, ProjectCategory } from "./projects";
 export type { TimelineItem, MilestoneCategory } from "./timeline";
 export type { SkillGroup } from "./skills";
 export type { Experience } from "./experience";
@@ -38,6 +38,7 @@ export {
   projects,
   featuredProjects,
   archiveProjects,
+  archiveCategories,
   timeline,
   categoryLabel,
   skills,

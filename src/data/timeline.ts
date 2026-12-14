@@ -1,4 +1,4 @@
-// Journey milestones, newest first. Dates and facts from the resume.
+// Journey milestones, newest first. Dates and facts from the resume and repos.
 // Each entry is one short line. Add the newest milestone at the top.
 
 export type MilestoneCategory =
@@ -24,7 +24,7 @@ export const timeline: TimelineItem[] = [
     title: "GhostWire",
     category: "project",
     detail:
-      "Citi Hackathon. A fraud platform with anomaly detection, adversarial tests and scores it can explain.",
+      "A fraud detection pipeline on PaySim that measures how well it survives an attacker who knows the model.",
   },
   {
     year: "2026",
@@ -32,15 +32,7 @@ export const timeline: TimelineItem[] = [
     title: "TrustLens AI",
     category: "project",
     detail:
-      "A Chrome extension that checks scam messages on the device, and asks before anything leaves the browser.",
-  },
-  {
-    year: "2026",
-    period: "May 2026 – Jun 2026",
-    title: "End-to-End ML Projects",
-    category: "project",
-    detail:
-      "Three bootcamp builds: heart disease classification, bulldozer prices and dog breeds.",
+      "A privacy-first Chrome extension for scam messages, with on-device rules and consent-gated cloud analysis.",
   },
   {
     year: "2026",
@@ -48,7 +40,7 @@ export const timeline: TimelineItem[] = [
     title: "Meta PyTorch OpenEnv Hackathon",
     category: "hackathon",
     detail:
-      "Top 800 of roughly 31,000. An adversarial resume-screening environment, fine-tuned on Qwen2.5.",
+      "Top 800 of roughly 31,000. An adversarial resume-screening environment, fine-tuned with GRPO on Qwen2.5.",
   },
   {
     year: "2026",
@@ -56,7 +48,7 @@ export const timeline: TimelineItem[] = [
     title: "Anvay: BlockCity",
     category: "project",
     detail:
-      "MLSC's Web3 event site. Scored for 150+ participants, and moved to MongoDB mid-event when 51K reads hit in five minutes.",
+      "MLSC's Web3 event platform. Scored for 150+ participants, and moved to MongoDB mid-event when 51K reads hit in five minutes.",
   },
   {
     year: "2026",
@@ -67,7 +59,7 @@ export const timeline: TimelineItem[] = [
   {
     year: "2025",
     period: "Nov 2025 – now",
-    title: "Web Dev Architect, MLSC CCOEW",
+    title: "Web Development Architect, MLSC CCOEW",
     category: "leadership",
     detail: "Build the chapter's event sites and internal tools.",
   },

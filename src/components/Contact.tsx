@@ -1,12 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Code2, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, Code2, Mail } from "lucide-react";
 import { profile } from "../data";
 import { SectionHead } from "./TerminalSection";
 
 const channels = [
   { label: "email", value: profile.links.email, href: `mailto:${profile.links.email}`, icon: Mail },
-  { label: "phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, "")}`, icon: Phone },
   { label: "github", value: "github.com/pri-2025", href: profile.links.github, icon: Github },
   {
     label: "linkedin",
@@ -17,26 +16,37 @@ const channels = [
   { label: "leetcode", value: "leetcode.com/pbp_404", href: profile.links.leetcode, icon: Code2 },
 ];
 
+type Status = "idle" | "sent" | "invalid";
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
-  const update = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((prev) => ({ ...prev, [key]: e.target.value }));
+  const update =
+    (key: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setForm((prev) => ({ ...prev, [key]: e.target.value }));
+      if (status !== "idle") setStatus("idle");
+    };
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim());
+    if (!form.name.trim() || !form.message.trim() || !emailOk) {
+      setStatus("invalid");
+      return;
+    }
+
     const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
     );
     window.location.href = `mailto:${profile.links.email}?subject=${subject}&body=${body}`;
-    setSent(true);
-    window.setTimeout(() => setSent(false), 6000);
+    setStatus("sent");
   };
 
   const field =
-    "w-full bg-transparent font-mono text-sm text-body placeholder:text-dim/50 focus:outline-none";
+    "w-full bg-transparent font-mono text-sm text-body placeholder:text-dim/60 focus:outline-none";
 
   return (
     <section id="contact" className="border-t border-line py-20 sm:py-24">
@@ -44,8 +54,8 @@ export default function Contact() {
         <SectionHead
           index="08"
           label="contact"
-          title="Let's build something."
-          subtitle="Open to SWE and AI/ML internships, hackathon teams, and products that need a backend that holds. Email is the fastest route."
+          title="Let's build something meaningful."
+          subtitle="Interested in AI/ML, FinTech, intelligent systems or solving an interesting problem? I'd love to connect."
         />
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -63,39 +73,48 @@ export default function Contact() {
               <span className="ml-2 font-mono text-[11px] text-dim">mail --compose</span>
             </div>
 
-            <form onSubmit={onSubmit} className="space-y-5 p-5 sm:p-6">
-              <label className="block">
-                <span className="font-mono text-[11px] text-dim">
-                  <span className="text-neon">guest@prisha:~$</span> set name
-                </span>
+            <form onSubmit={onSubmit} noValidate className="space-y-5 p-5 sm:p-6">
+              <div>
+                <label htmlFor="contact-name" className="block text-sm font-medium text-body">
+                  Name
+                </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   required
+                  autoComplete="name"
                   value={form.name}
                   onChange={update("name")}
                   placeholder="your name"
+                  aria-describedby="contact-hint"
                   className={`${field} mt-1.5 border-b border-line pb-2 focus:border-neon/70`}
                 />
-              </label>
+              </div>
 
-              <label className="block">
-                <span className="font-mono text-[11px] text-dim">
-                  <span className="text-neon">guest@prisha:~$</span> set email
-                </span>
+              <div>
+                <label htmlFor="contact-email" className="block text-sm font-medium text-body">
+                  Email
+                </label>
                 <input
+                  id="contact-email"
+                  name="email"
                   required
                   type="email"
+                  autoComplete="email"
                   value={form.email}
                   onChange={update("email")}
                   placeholder="you@domain.com"
                   className={`${field} mt-1.5 border-b border-line pb-2 focus:border-neon/70`}
                 />
-              </label>
+              </div>
 
-              <label className="block">
-                <span className="font-mono text-[11px] text-dim">
-                  <span className="text-neon">guest@prisha:~$</span> write message
-                </span>
+              <div>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-body">
+                  Message
+                </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
                   rows={4}
                   value={form.message}
@@ -103,7 +122,7 @@ export default function Contact() {
                   placeholder="what do you want to build?"
                   className={`${field} mt-1.5 resize-y border-b border-line pb-2 focus:border-neon/70`}
                 />
-              </label>
+              </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <button
@@ -112,12 +131,22 @@ export default function Contact() {
                 >
                   transmit --send
                 </button>
-                {sent && (
-                  <span role="status" className="font-mono text-[11px] text-neon">
-                    → opening mail client...
-                  </span>
-                )}
+                <span id="contact-hint" className="font-mono text-[10px] text-dim">
+                  opens your mail app
+                </span>
               </div>
+
+              {status === "invalid" && (
+                <p role="alert" className="font-mono text-[11px] leading-relaxed text-red-400">
+                  → add your name, a valid email address and a message.
+                </p>
+              )}
+              {status === "sent" && (
+                <p role="status" className="font-mono text-[11px] leading-relaxed text-neon">
+                  → your mail app should open with the message ready. If it does not, write to{" "}
+                  {profile.links.email}.
+                </p>
+              )}
             </form>
           </motion.div>
 
@@ -128,43 +157,70 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="space-y-3"
           >
-            {channels.map((channel) => (
+            {channels.map((channel, index) => (
               <a
                 key={channel.label}
                 href={channel.href}
                 target={channel.href.startsWith("http") ? "_blank" : undefined}
                 rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="panel group flex items-center justify-between rounded p-4"
+                className={`panel group flex items-center justify-between rounded p-4 ${
+                  index === 0 ? "border-neon/40" : ""
+                }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded border border-line bg-ink text-neon transition-colors group-hover:border-neon/50">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line bg-ink transition-colors group-hover:border-neon/50 ${
+                      index === 0 ? "text-neon" : "text-electric"
+                    }`}
+                  >
                     <channel.icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-dim">
+                  <div className="min-w-0">
+                    <p
+                      className={`font-mono text-[10px] uppercase tracking-wider ${
+                        index === 0 ? "text-neon" : "text-dim"
+                      }`}
+                    >
                       {channel.label}
+                      {index === 0 && " · fastest"}
                     </p>
-                    <p className="text-sm text-body transition-colors group-hover:text-neon">
+                    <p
+                      className={`truncate transition-colors group-hover:text-neon ${
+                        index === 0 ? "text-sm font-medium text-body sm:text-base" : "text-sm text-body"
+                      }`}
+                    >
                       {channel.value}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-dim transition-colors group-hover:text-neon" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-dim transition-colors group-hover:text-neon"
+                  aria-hidden="true"
+                />
               </a>
             ))}
 
-            <div className="rounded border border-dashed border-line p-4 font-mono text-[11px] leading-relaxed text-dim">
-              <p className="text-neon">$ resume --download</p>
-              <p className="mt-1">PDF is served from /resume.pdf on this site.</p>
-              <a
-                href={profile.resumeUrl}
-                download
-                className="mt-2 inline-block text-electric underline decoration-electric/40 underline-offset-4 hover:text-white"
-              >
-                grab resume.pdf ↗
-              </a>
-            </div>
-
+            <a
+              href={profile.resumeUrl}
+              download
+              className="panel group flex items-center justify-between rounded p-4"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded border border-line bg-ink text-plasma">
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-dim">resume</p>
+                  <p className="text-sm text-body transition-colors group-hover:text-neon">
+                    resume.pdf
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight
+                className="h-4 w-4 text-dim transition-colors group-hover:text-neon"
+                aria-hidden="true"
+              />
+            </a>
           </motion.div>
         </div>
       </div>

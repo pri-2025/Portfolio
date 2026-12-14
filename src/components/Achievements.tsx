@@ -11,7 +11,7 @@ export default function Achievements() {
           index="07"
           label="achievements"
           title="Results worth mentioning."
-          subtitle="A few rankings, a scholarship and three certifications I can back up."
+          subtitle="Achievements, recognition and certifications along the way."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
@@ -37,7 +37,7 @@ export default function Achievements() {
                       {item.year}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed text-dim">{item.detail}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-dim">{item.detail}</p>
                 </div>
               </motion.div>
             ))}
@@ -64,16 +64,19 @@ export default function Achievements() {
                       <p className="mt-0.5 text-xs text-dim">{cert.issuer}</p>
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-dim">
-                    {cert.date}
-                  </span>
+                  <div className="shrink-0 text-right">
+                    <span
+                      className={`font-mono text-[10px] uppercase tracking-wider ${
+                        cert.status === "Completed" ? "text-neon" : "text-plasma"
+                      }`}
+                    >
+                      {cert.status}
+                    </span>
+                    <span className="mt-0.5 block font-mono text-[10px] text-dim">{cert.date}</span>
+                  </div>
                 </motion.div>
               ))}
             </div>
-
-            <p className="mt-5 text-xs leading-relaxed text-dim">
-              Also on LeetCode and CodeChef for practice.
-            </p>
           </div>
         </div>
       </div>
