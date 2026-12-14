@@ -72,7 +72,9 @@ export default function Achievements() {
                     >
                       {cert.status}
                     </span>
-                    <span className="mt-0.5 block font-mono text-[10px] text-dim">{cert.date}</span>
+                    {cert.date && (
+                      <span className="mt-0.5 block font-mono text-[10px] text-dim">{cert.date}</span>
+                    )}
                   </div>
                 </motion.div>
               ))}

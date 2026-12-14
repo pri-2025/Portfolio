@@ -49,7 +49,7 @@ Content lives in **`src/data/`**:
 - `timeline.ts` — the journey: years, phases and entries
 - `experience.ts` — roles and community work
 - `skills.ts` — grouped skills
-- `achievements.ts`, `certifications.ts` — awards and credentials
+- `achievements.ts`, `certifications.ts` — awards and credentials (`status` is `Completed` or `In progress`)
 - `index.ts` — nav sections, palette actions and re-exports
 
 Edit these files; no component changes needed.
@@ -89,7 +89,7 @@ Put the PDF at **`public/resume.pdf`** so the build copies it into `docs/`.
 - Five equal project cards with Code and Live links
 - Scroll-driven journey with year anchors, category icons, a legend and a progress line (GSAP)
 - Grouped skills with no proficiency scores, AI/ML and FinTech first
-- Experience and achievements sections, certifications marked completed or in progress
+- Experience and achievements sections; all three certifications are marked completed
 - Terminal-style contact form with labels, validation and a mail-client hand-off
 - Konami code easter egg
 - Respects `prefers-reduced-motion`; heavy 3D is desktop-only
