@@ -1,13 +1,19 @@
 import { profile, stats } from "./profile";
-import { archiveCategories, archiveProjects, featuredProjects, projects } from "./projects";
-import { timeline, categoryLabel } from "./timeline";
+import { featuredProjects, projects } from "./projects";
+import { timelineYears, phaseMeta, categoryLabel } from "./timeline";
 import { skills } from "./skills";
 import { experience } from "./experience";
 import { achievements } from "./achievements";
 import { certifications } from "./certifications";
 
 export type { Project, ProjectCategory } from "./projects";
-export type { TimelineItem, MilestoneCategory } from "./timeline";
+export type {
+  TimelineItem,
+  TimelinePhase,
+  TimelineYear,
+  PhaseKind,
+  MilestoneCategory,
+} from "./timeline";
 export type { SkillGroup } from "./skills";
 export type { Experience } from "./experience";
 export type { Achievement } from "./achievements";
@@ -37,9 +43,8 @@ export {
   stats,
   projects,
   featuredProjects,
-  archiveProjects,
-  archiveCategories,
-  timeline,
+  timelineYears,
+  phaseMeta,
   categoryLabel,
   skills,
   experience,

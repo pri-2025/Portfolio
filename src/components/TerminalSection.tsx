@@ -71,7 +71,7 @@ function runCommand(raw: string): { lines: Line[]; clear?: boolean } {
     case "projects":
       return {
         lines: projects.flatMap((p) => [
-          { id: nextId(), kind: "ok" as const, text: `${p.name} — ${p.tag}` },
+          { id: nextId(), kind: "ok" as const, text: `${p.name} — ${p.subtitle}` },
           { id: nextId(), kind: "dim" as const, text: `  ${p.stack.join(", ")}${p.code ? ` · ${p.code}` : ""}` },
         ]),
       };
