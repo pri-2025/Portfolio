@@ -1,7 +1,8 @@
-# Prisha Parikh — Portfolio v2
+# Prisha Parikh — Portfolio
 
-Premium terminal/cyber portfolio: React 19 + TypeScript + Vite + Tailwind v4,
-GSAP + Framer Motion, Lenis smooth scroll, and a lazy-loaded Three.js particle globe.
+Personal portfolio: React 19 + TypeScript + Vite + Tailwind v4, GSAP + Framer Motion,
+Lenis smooth scroll, and a lazy-loaded Three.js particle field. The content positions
+the work around AI/ML, FinTech and intelligent financial systems.
 
 ## Stack
 
@@ -9,7 +10,7 @@ GSAP + Framer Motion, Lenis smooth scroll, and a lazy-loaded Three.js particle g
 - **Motion:** GSAP + ScrollTrigger, Framer Motion, Lenis
 - **3D:** three.js, @react-three/fiber
 - **Icons:** lucide-react
-- **Fonts:** JetBrains Mono (headings), Inter (body)
+- **Fonts:** JetBrains Mono (headings, labels), Inter (body)
 - **Theme:** `#05070a` base, `#39ff88` neon, `#4cc9ff` cyan, `#b388ff` purple
 
 ## Commands
@@ -44,15 +45,31 @@ The repo URL is `https://pri-2025.github.io/Portfolio/`.
 Content lives in **`src/data/`**:
 
 - `profile.ts` — name, intro, about copy, links, hero stats
-- `projects.ts` — featured and archive projects (add a project here)
-- `timeline.ts` — journey milestones
+- `projects.ts` — the five featured projects
+- `timeline.ts` — the journey: years, phases and entries
 - `experience.ts` — roles and community work
 - `skills.ts` — grouped skills
 - `achievements.ts`, `certifications.ts` — awards and credentials
 - `index.ts` — nav sections, palette actions and re-exports
 
-Edit these files; no component changes needed. Set `featured: true` on a project
-to give it a large card, or leave it out to place it in the archive.
+Edit these files; no component changes needed.
+
+### Projects
+
+`src/data/projects.ts` holds the five featured projects. Every card uses the same
+layout and size, in a 3 + 2 grid on desktop, 2 per row on tablet and 1 on mobile.
+Each entry has `name`, `subtitle`, `description`, `note`, `stack`, `status`, `code`
+and `live`. Leave out `live` when there is no working demo.
+
+### Journey
+
+`src/data/timeline.ts` groups entries by year, then by phase. The four phases are
+`foundations`, `community`, `ml` and `fintech`; their titles, icons and intros sit in
+`phaseMeta`. Years and periods come from commit history and the resume. Add a new
+year by adding an object to `timelineYears`.
+
+A featured project can appear as a compact milestone with `featured: true`. It then
+links to the Projects section instead of repeating its description.
 
 ## Resume
 
@@ -62,15 +79,21 @@ Put the PDF at **`public/resume.pdf`** so the build copies it into `docs/`.
 ## Features
 
 - Boot sequence loader with skip
-- Hero with lazy 3D particle globe, glitch name, typing roles (3D off on mobile)
+- Hero with lazy 3D particle field, glitch name, typing roles (3D off on mobile)
 - Custom cursor with trailing ring (desktop only)
-- Interactive terminal: `help`, `about`, `projects`, `skills`, `contact`, `resume`,
-  `clear`, plus `whoami`, `socials`, tab completion and ↑ history
+- Interactive terminal: `help`, `about`, `projects`, `skills`, `experience`,
+  `achievements`, `contact`, `resume`, `clear`, plus `whoami`, `socials`,
+  tab completion and ↑ history
 - ⌘K / Ctrl+K command palette
-- Featured project cards and a compact project archive, with GitHub and live links
-- Scroll-driven journey timeline with category labels (GSAP ScrollTrigger)
-- Grouped skills with no proficiency scores
-- Experience and achievements sections with their own layouts
-- Terminal-style contact form (opens the mail client)
+- Five equal project cards with Code and Live links
+- Scroll-driven journey with year anchors, phase icons and a progress line (GSAP)
+- Grouped skills with no proficiency scores, AI/ML and FinTech first
+- Experience and achievements sections, certifications marked completed or in progress
+- Terminal-style contact form with labels, validation and a mail-client hand-off
 - Konami code easter egg
 - Respects `prefers-reduced-motion`; heavy 3D is desktop-only
+
+## Temporarily hidden
+
+The Qualys Scholarship entry is commented out in `timeline.ts`, `profile.ts` and
+`achievements.ts`. Search for `QUALYS` to find and restore it.
