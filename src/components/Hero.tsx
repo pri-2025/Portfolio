@@ -67,8 +67,6 @@ export default function Hero() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-neon" />
               </span>
               <span className="text-neon">Open to internships</span>
-              <span className="text-line-bright">·</span>
-              <span>B.Tech CE &apos;28 · Pune</span>
             </motion.div>
 
             <h1 className="whitespace-nowrap text-[clamp(2rem,4.7vw,4.15rem)] font-bold leading-[1.06] tracking-tight text-white">
