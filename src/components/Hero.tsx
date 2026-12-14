@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Download, Github, Linkedin, Code2, Mail } from "lucide-react";
-import { profile, stats } from "../data";
+import { profile } from "../data";
 import Magnetic from "./Magnetic";
 import { useMediaQuery, useReducedMotion } from "../lib/useMediaQuery";
 import { scrollToId } from "../lib/scroll";
@@ -51,7 +51,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-24 sm:pt-28"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-28"
     >
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
@@ -230,16 +230,6 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="bg-ink-card/90 px-4 py-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-                {stat.label}
-              </p>
-              <p className="mt-1 font-mono text-[13px] leading-snug text-body">{stat.value}</p>
-            </div>
-          ))}
-        </div>
       </div>
 
       <button
