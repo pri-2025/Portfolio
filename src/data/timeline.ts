@@ -73,12 +73,13 @@ export const timelineYears: TimelineYear[] = [
             category: "education",
             period: "Sep 2024 – 2028",
           },
-          {
-            title: "Qualys Scholarship",
-            detail: "Selected as a scholarship recipient in two consecutive years.",
-            category: "scholarship",
-            period: "2024 & 2025",
-          },
+          // QUALYS: hidden for now on request. Restore this entry when asked.
+          // {
+          //   title: "Qualys Scholarship",
+          //   detail: "Selected as a scholarship recipient in two consecutive years.",
+          //   category: "scholarship",
+          //   period: "2024 & 2025",
+          // },
         ],
       },
       {

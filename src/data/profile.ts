@@ -40,5 +40,7 @@ export const stats = [
   { label: "CGPA", value: "8.4 / 10" },
   { label: "OpenEnv hackathon", value: "Top 800" },
   { label: "Anvay live event", value: "150+ participants" },
-  { label: "Qualys scholarship", value: "2024 & 2025" },
+  // QUALYS: hidden for now on request. Restore this stat when asked.
+  // { label: "Qualys scholarship", value: "2024 & 2025" },
+  { label: "Hacktoberfest workshop", value: "250+ participants" },
 ];
