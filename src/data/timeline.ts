@@ -222,7 +222,7 @@ export const timelineYears: TimelineYear[] = [
         detail: "Semi-finalist, with the highest-scoring team going into the semis.",
         category: "achievement",
         kind: "community",
-        period: "2026",
+        period: "Mar 2026",
       },
     ],
   },

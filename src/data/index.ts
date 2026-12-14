@@ -22,7 +22,7 @@ export const navSections = [
   { id: "about", label: "about", hint: "whoami", inNav: true },
   { id: "terminal", label: "terminal", hint: "try help", inNav: false },
   { id: "projects", label: "projects", hint: "ls ./work", inNav: true },
-  { id: "journey", label: "journey", hint: "git log", inNav: false },
+  { id: "journey", label: "timeline", hint: "git log", inNav: true },
   { id: "experience", label: "experience", hint: "roles & clubs", inNav: true },
   { id: "skills", label: "skills", hint: "stack --list", inNav: true },
   { id: "achievements", label: "achievements", hint: "awards", inNav: true },

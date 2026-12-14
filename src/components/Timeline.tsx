@@ -104,7 +104,7 @@ export default function Timeline() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHead
           index="04"
-          label="journey"
+          label="timeline"
           title="How I got here."
           subtitle="One line of work after another, year by year. Periods come from repository history and the resume."
         />

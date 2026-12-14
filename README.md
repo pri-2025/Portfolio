@@ -44,7 +44,7 @@ The repo URL is `https://pri-2025.github.io/Portfolio/`.
 
 Content lives in **`src/data/`**:
 
-- `profile.ts` — name, intro, about copy, links, hero stats
+- `profile.ts` — name, intro, about copy, links and focus areas
 - `projects.ts` — the five featured projects
 - `timeline.ts` — the journey: years, phases and entries
 - `experience.ts` — roles and community work
@@ -61,7 +61,7 @@ layout and size, in a 3 + 2 grid on desktop, 2 per row on tablet and 1 on mobile
 Each entry has `name`, `subtitle`, `description`, `note`, `stack`, `status`, `code`
 and `live`. Leave out `live` when there is no working demo.
 
-### Journey
+### Timeline
 
 `src/data/timeline.ts` groups entries by year only. Each entry has a `kind`
 (`foundations`, `community`, `ml`, `fintech`), which picks its icon and accent colour.
@@ -87,11 +87,12 @@ Put the PDF at **`public/resume.pdf`** so the build copies it into `docs/`.
   tab completion and ↑ history
 - ⌘K / Ctrl+K command palette
 - Five equal project cards with Code and Live links
-- Scroll-driven journey with year anchors, category icons, a legend and a progress line (GSAP)
+- Scroll-driven timeline with year anchors, category icons, a legend and a progress line (GSAP)
 - Grouped skills with no proficiency scores, AI/ML and FinTech first
 - Experience and achievements sections; all three certifications are marked completed
 - Terminal-style contact form with labels, validation and a mail-client hand-off
-- Konami code easter egg
+- Footer with section links, contact links and a back-to-top button
+- Top nav lists sections from 1024 px; a hamburger menu covers smaller widths
 - Respects `prefers-reduced-motion`; heavy 3D is desktop-only
 
 

@@ -67,7 +67,7 @@ export default function Nav({ onOpenPalette }: Props) {
           </span>
         </button>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navSections.filter((item) => item.inNav).map((item) => (
             <li key={item.id}>
               <button
@@ -130,7 +130,7 @@ export default function Nav({ onOpenPalette }: Props) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="rounded border border-line p-2 text-body md:hidden"
+            className="rounded border border-line p-2 text-body lg:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -145,7 +145,7 @@ export default function Nav({ onOpenPalette }: Props) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-line bg-ink/95 backdrop-blur md:hidden"
+            className="overflow-hidden border-t border-line bg-ink/95 backdrop-blur lg:hidden"
           >
             <ul className="space-y-1 px-5 py-4">
               {navSections.map((item) => (

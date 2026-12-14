@@ -24,7 +24,7 @@ export const achievements: Achievement[] = [
   {
     title: "Dhairya '26 Parliamentary Debate",
     detail: "Semi-finalist, with the highest-scoring team going into the semis.",
-    year: "2026",
+    year: "Mar 2026",
     kind: "finalist",
   },
 ];
