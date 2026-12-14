@@ -153,7 +153,7 @@ export default function Timeline() {
                                     href={item.code}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-0.5 font-mono text-[10px] text-electric transition-colors hover:text-white"
+                                    className="inline-flex min-h-[24px] items-center gap-0.5 rounded px-1.5 font-mono text-[10px] text-electric transition-colors hover:text-white"
                                   >
                                     repo <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                                   </a>
@@ -161,7 +161,7 @@ export default function Timeline() {
                                 {item.featured && (
                                   <a
                                     href="#projects"
-                                    className="inline-flex items-center gap-0.5 font-mono text-[10px] text-neon transition-colors hover:text-white"
+                                    className="inline-flex min-h-[24px] items-center gap-0.5 rounded px-1.5 font-mono text-[10px] text-neon transition-colors hover:text-white"
                                   >
                                     view card <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                                   </a>
